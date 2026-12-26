@@ -49,14 +49,20 @@ function parseSpotify(url: URL): ParsedPlaylist | null {
 function parseYouTube(url: URL): ParsedPlaylist | null {
   const list = url.searchParams.get("list");
   const validList = list && /^[A-Za-z0-9_-]+$/.test(list) ? list : null;
+  const indexRaw = url.searchParams.get("index");
+  const validIndex =
+    indexRaw && /^\d{1,4}$/.test(indexRaw) ? indexRaw : null;
   const host = url.hostname.toLowerCase().replace(/^www\./, "");
 
   if (host === "youtu.be") {
     const videoId = url.pathname.split("/").filter(Boolean)[0];
     if (videoId && YOUTUBE_ID.test(videoId)) {
       const params = new URLSearchParams();
+      if (validList) {
+        params.set("list", validList);
+        if (validIndex) params.set("index", validIndex);
+      }
       params.set("rel", "0");
-      if (validList) params.set("list", validList);
       return {
         embedUrl: `https://www.youtube.com/embed/${videoId}?${params.toString()}`,
         platform: "youtube",
@@ -83,8 +89,11 @@ function parseYouTube(url: URL): ParsedPlaylist | null {
 
     if (videoId && YOUTUBE_ID.test(videoId)) {
       const params = new URLSearchParams();
+      if (validList) {
+        params.set("list", validList);
+        if (validIndex) params.set("index", validIndex);
+      }
       params.set("rel", "0");
-      if (validList) params.set("list", validList);
       return {
         embedUrl: `https://www.youtube.com/embed/${videoId}?${params.toString()}`,
         platform: "youtube",
@@ -93,8 +102,11 @@ function parseYouTube(url: URL): ParsedPlaylist | null {
     }
 
     if (validList && (parts[0] === "playlist" || parts[0] === "watch")) {
+      const params = new URLSearchParams();
+      params.set("list", validList);
+      if (validIndex) params.set("index", validIndex);
       return {
-        embedUrl: `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(validList)}`,
+        embedUrl: `https://www.youtube.com/embed/videoseries?${params.toString()}`,
         platform: "youtube",
         originalUrl: url.toString(),
       };

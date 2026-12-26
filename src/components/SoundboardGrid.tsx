@@ -53,7 +53,7 @@ export function SoundboardGrid({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
+      <div className="grid grid-cols-2 items-start gap-3 md:grid-cols-5 md:gap-4">
         {PAD_IDS.map((id) => (
           <SoundPad
             key={id}

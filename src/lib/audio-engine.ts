@@ -10,8 +10,6 @@ interface AudioEngineCallbacks {
   onError?: (message: string) => void;
 }
 
-const MAX_VOICES_PER_PAD = 12;
-
 /**
  * Each trigger creates its own HTMLAudioElement so clips overlap freely and
  * rapid re-triggers always restart at 0:00. Object URLs for local blobs are
@@ -64,15 +62,8 @@ export class AudioEngine {
     if (!src) return false;
 
     const loop = options?.loop === true;
-    if (loop) {
-      // Ambient loops should not stack on top of themselves.
-      this.stopPad(padId);
-    }
-
-    const padVoices = [...this.voices].filter((v) => v.padId === padId);
-    if (padVoices.length >= MAX_VOICES_PER_PAD) {
-      this.removeVoice(padVoices[0]);
-    }
+    // Retriggering should restart from 0:00 without overlapping old voices.
+    this.stopPad(padId);
 
     const element = new Audio(src);
     element.preload = "auto";

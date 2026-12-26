@@ -185,11 +185,6 @@ export function useSoundboard() {
       const engine = engineRef.current;
       if (!pad || !engine) return;
 
-      if (pad.ambient && activePadsRef.current[id]) {
-        engine.stopPad(id);
-        return;
-      }
-
       const storedAudio = blobsRef.current.get(id);
       const source = storedAudio?.blob ?? pad.audioUrl ?? null;
       const started = engine.play(id, source, pad.volume, {
