@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F4F3EE;
+  --color-ink: #000000;
+  --color-lime: #C3F53C;
+  --color-electric: #FFDE00;
+  --color-pink: #FF5D8F;
+  --color-cyan: #00E5FF;
+  --font-display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Courier New", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F4F3EE;
+    color: #000000;
+  }
+
+  body {
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #C3F53C;
+    color: #000000;
+  }
+
+  button:not(:disabled),
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes pad-flash {
+  0%,
+  100% {
+    background-color: #000000;
+    color: #C3F53C;
+  }
+  50% {
+    background-color: var(--pad-accent, #C3F53C);
+    color: #000000;
+  }
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes blink-hard {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+.animate-pad-flash {
+  animation: pad-flash 0.18s steps(2, end) infinite;
+}
+
+.animate-eq {
+  transform-origin: bottom;
+  animation: eq-bounce 0.42s ease-in-out infinite;
+}
+
+.animate-toast-in {
+  animation: toast-in 0.16s ease-out both;
+}
+
+.animate-blink-hard {
+  animation: blink-hard 0.7s steps(2, end) infinite;
+}
+
+.neo-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  background: linear-gradient(
+    to right,
+    var(--pad-accent, #C3F53C) 0 var(--vol, 100%),
+    #F4F3EE var(--vol, 100%) 100%
+  );
+  box-shadow: 2px 2px 0 0 #000000;
+  outline: none;
+  cursor: pointer;
+}
+
+.neo-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  background: #000000;
+  box-shadow: 2px 2px 0 0 var(--pad-accent, #C3F53C);
+}
+
+.neo-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  background: #000000;
+  box-shadow: 2px 2px 0 0 var(--pad-accent, #C3F53C);
+}
+
+.neo-range:focus-visible {
+  outline: 2px dashed #000000;
+  outline-offset: 3px;
+}

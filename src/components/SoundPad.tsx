@@ -1,0 +1,206 @@
+"use client";
+
+import type { CSSProperties } from "react";
+import { Keyboard, Play, Trash2, Upload } from "lucide-react";
+import { PRESS_STATE } from "@/lib/constants";
+import type { PadConfig } from "@/lib/types";
+import type { PadAudioMeta } from "@/hooks/useSoundboard";
+
+interface SoundPadProps {
+  pad: PadConfig;
+  accent: string;
+  meta: PadAudioMeta;
+  isPlaying: boolean;
+  isRebinding: boolean;
+  onTrigger: () => void;
+  onUpload: (file: File) => void;
+  onClear: () => void;
+  onNameChange: (name: string) => void;
+  onVolumeChange: (volume: number) => void;
+  onRebind: () => void;
+}
+
+type PadStyle = CSSProperties & {
+  "--pad-accent": string;
+  "--vol"?: string;
+};
+
+export function SoundPad({
+  pad,
+  accent,
+  meta,
+  isPlaying,
+  isRebinding,
+  onTrigger,
+  onUpload,
+  onClear,
+  onNameChange,
+  onVolumeChange,
+  onRebind,
+}: SoundPadProps) {
+  const padNumber = String(pad.id + 1).padStart(2, "0");
+  const volumePercent = Math.round(pad.volume * 100);
+  const hasAnySource = meta.hasAudio || Boolean(pad.audioUrl);
+
+  return (
+    <article className="flex flex-col border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000]">
+      <div
+        className="flex items-center justify-between gap-2 border-b-4 border-black px-2.5 py-1.5"
+        style={{ backgroundColor: accent }}
+      >
+        <span className="font-mono text-xs font-black uppercase tracking-tight">
+          PAD {padNumber}
+        </span>
+        <button
+          type="button"
+          onClick={onRebind}
+          aria-label={`Rebind hotkey for pad ${padNumber}`}
+          title="Click and press a key to rebind"
+          className={`flex min-h-[36px] min-w-[46px] items-center justify-center gap-1 border-2 border-black px-2 font-mono text-xs font-black uppercase shadow-[2px_2px_0px_0px_#000] ${PRESS_STATE} ${
+            isRebinding
+              ? "animate-blink-hard bg-black text-[#C3F53C]"
+              : "bg-white text-black hover:bg-[#F4F3EE]"
+          }`}
+        >
+          <Keyboard className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
+          {isRebinding ? "KEY..." : pad.hotkey.toUpperCase()}
+        </button>
+      </div>
+
+      <button
+        type="button"
+        onClick={onTrigger}
+        aria-label={`Play pad ${padNumber}: ${pad.name}`}
+        style={
+          {
+            "--pad-accent": accent,
+            backgroundColor: accent,
+          } as PadStyle
+        }
+        className={`relative flex min-h-[150px] w-full flex-col items-center justify-center gap-1.5 overflow-hidden border-b-4 border-black px-2 py-3 text-center text-black ${
+          isPlaying ? "animate-pad-flash" : "transition-transform"
+        }`}
+      >
+        <span
+          className="pointer-events-none absolute right-1.5 top-0 font-display text-6xl font-black leading-none opacity-15"
+          aria-hidden="true"
+        >
+          {padNumber}
+        </span>
+
+        {isPlaying && (
+          <span
+            className="pointer-events-none absolute bottom-2 left-0 right-0 flex h-8 items-end justify-center gap-1"
+            aria-hidden="true"
+          >
+            {[0, 1, 2, 3, 4].map((bar) => (
+              <span
+                key={bar}
+                className="animate-eq w-2 bg-black"
+                style={{
+                  height: `${14 + (bar % 3) * 7}px`,
+                  animationDelay: `${bar * 60}ms`,
+                }}
+              />
+            ))}
+          </span>
+        )}
+
+        <span className="flex h-10 w-10 items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0px_0px_#000]">
+          {hasAnySource ? (
+            <Play className="h-5 w-5 fill-black stroke-[2]" aria-hidden="true" />
+          ) : (
+            <Upload className="h-5 w-5 stroke-[3]" aria-hidden="true" />
+          )}
+        </span>
+
+        <span className="line-clamp-2 max-w-full break-words font-display text-base font-black uppercase leading-tight tracking-tight sm:text-lg">
+          {pad.name || `PAD ${padNumber}`}
+        </span>
+
+        <span className="font-mono text-[10px] font-black uppercase tracking-wide">
+          {isPlaying
+            ? "▶ PLAYING"
+            : hasAnySource
+              ? "HIT TO PLAY"
+              : "UPLOAD AUDIO"}
+        </span>
+      </button>
+
+      <div className="flex flex-1 flex-col gap-2.5 p-2.5">
+        <input
+          type="text"
+          value={pad.name}
+          onChange={(event) => onNameChange(event.target.value)}
+          placeholder={`PAD ${padNumber}`}
+          maxLength={32}
+          aria-label={`Label for pad ${padNumber}`}
+          className="min-h-[44px] w-full border-2 border-black bg-[#F4F3EE] px-2 font-display text-xs font-black uppercase tracking-tight outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
+        />
+
+        <p
+          className="truncate font-mono text-[10px] font-bold uppercase text-black/70"
+          title={meta.name ?? pad.audioUrl ?? "No audio loaded"}
+        >
+          {meta.hasAudio
+            ? `FILE: ${meta.name ?? "LOCAL AUDIO"}`
+            : pad.audioUrl
+              ? "EXTERNAL AUDIO URL"
+              : "NO AUDIO LOADED"}
+        </p>
+
+        <div className="py-1">
+          <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] font-black uppercase">
+            <span>VOL</span>
+            <span>{volumePercent}%</span>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.01}
+            value={pad.volume}
+            onChange={(event) => onVolumeChange(Number(event.target.value))}
+            aria-label={`Volume for pad ${padNumber}`}
+            className="neo-range"
+            style={
+              {
+                "--pad-accent": accent,
+                "--vol": `${volumePercent}%`,
+              } as PadStyle
+            }
+          />
+        </div>
+
+        <div className="mt-auto grid grid-cols-2 gap-2 pt-1">
+          <label
+            className={`flex min-h-[48px] items-center justify-center gap-1.5 border-2 border-black bg-[#00E5FF] px-1.5 font-display text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-[#C3F53C] ${PRESS_STATE}`}
+          >
+            <Upload className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
+            LOAD
+            <input
+              type="file"
+              accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg"
+              className="sr-only"
+              aria-label={`Upload audio for pad ${padNumber}`}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) onUpload(file);
+                event.target.value = "";
+              }}
+            />
+          </label>
+
+          <button
+            type="button"
+            onClick={onClear}
+            className={`flex min-h-[48px] items-center justify-center gap-1.5 border-2 border-black bg-white px-1.5 font-display text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-[#FF5D8F] ${PRESS_STATE}`}
+          >
+            <Trash2 className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
+            RESET
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
