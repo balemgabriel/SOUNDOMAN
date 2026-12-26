@@ -1,22 +1,42 @@
 "use client";
 
-import { Link2, OctagonX, Volume2 } from "lucide-react";
+import Link from "next/link";
+import { Home, Link2, OctagonX, Radio, Users, Volume2 } from "lucide-react";
 import { PRESS_STATE } from "@/lib/constants";
 
 interface TopBarProps {
   onExportLink: () => void;
   onStopAll: () => void;
   activeCount: number;
+  onHostParty?: () => void;
+  isHosting?: boolean;
+  listenerCount?: number;
+  onTogglePartyPanel?: () => void;
+  panelOpen?: boolean;
 }
 
-export function TopBar({ onExportLink, onStopAll, activeCount }: TopBarProps) {
+export function TopBar({
+  onExportLink,
+  onStopAll,
+  activeCount,
+  onHostParty,
+  isHosting = false,
+  listenerCount = 0,
+  onTogglePartyPanel,
+  panelOpen = false,
+}: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b-4 border-black bg-[#F4F3EE]">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-[#C3F53C] shadow-[4px_4px_0px_0px_#000]">
+          <Link
+            href="/"
+            aria-label="Back to main menu"
+            title="Main menu"
+            className={`flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-[#C3F53C] shadow-[4px_4px_0px_0px_#000] hover:bg-[#FFDE00] ${PRESS_STATE}`}
+          >
             <Volume2 className="h-6 w-6 stroke-[3]" aria-hidden="true" />
-          </div>
+          </Link>
           <div>
             <h1 className="font-display text-2xl font-black uppercase leading-none tracking-tight sm:text-3xl">
               SOUNDOMAN
@@ -41,6 +61,36 @@ export function TopBar({ onExportLink, onStopAll, activeCount }: TopBarProps) {
             />
             {activeCount > 0 ? `LIVE: ${activeCount}` : "IDLE"}
           </div>
+
+          <Link
+            href="/"
+            className={`flex min-h-[48px] items-center justify-center gap-2 border-4 border-black bg-white px-3 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_#000] hover:bg-[#F4F3EE] ${PRESS_STATE}`}
+          >
+            <Home className="h-4 w-4 stroke-[3]" aria-hidden="true" />
+            MENU
+          </Link>
+
+          {isHosting ? (
+            <button
+              type="button"
+              onClick={onTogglePartyPanel}
+              className={`flex min-h-[48px] items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-3.5 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_#000] hover:bg-[#C3F53C] ${PRESS_STATE}`}
+            >
+              <Users className="h-4 w-4 stroke-[3]" aria-hidden="true" />
+              {panelOpen ? "HIDE PARTY" : `PARTY (${listenerCount + 1})`}
+            </button>
+          ) : (
+            onHostParty && (
+              <button
+                type="button"
+                onClick={onHostParty}
+                className={`flex min-h-[48px] items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-3.5 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_#000] hover:bg-[#C3F53C] ${PRESS_STATE}`}
+              >
+                <Radio className="h-4 w-4 stroke-[3]" aria-hidden="true" />
+                HOST PARTY
+              </button>
+            )
+          )}
 
           <button
             type="button"

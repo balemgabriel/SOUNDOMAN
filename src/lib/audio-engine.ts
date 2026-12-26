@@ -8,22 +8,25 @@ interface Voice {
 interface AudioEngineCallbacks {
   onActiveChange: (padId: number, playing: boolean) => void;
   onError?: (message: string) => void;
+  onAudioElement?: (element: HTMLAudioElement) => void;
 }
 
 /**
- * Each trigger creates its own HTMLAudioElement so clips overlap freely and
- * rapid re-triggers always restart at 0:00. Object URLs for local blobs are
- * cached per pad and revoked when replaced or disposed.
+ * Each trigger creates its own HTMLAudioElement so rapid re-triggers always
+ * restart at 0:00 without overlapping old voices. Object URLs for local blobs
+ * are cached per pad and revoked when replaced or disposed.
  */
 export class AudioEngine {
   private blobUrls = new Map<number, string>();
   private voices = new Set<Voice>();
   private onActiveChange: (padId: number, playing: boolean) => void;
   private onError?: (message: string) => void;
+  private onAudioElement?: (element: HTMLAudioElement) => void;
 
   constructor(callbacks: AudioEngineCallbacks) {
     this.onActiveChange = callbacks.onActiveChange;
     this.onError = callbacks.onError;
+    this.onAudioElement = callbacks.onAudioElement;
   }
 
   setBlobSource(padId: number, blob: Blob | null): void {
@@ -74,6 +77,7 @@ export class AudioEngine {
     } catch {
       // Metadata is not loaded yet; a fresh Audio element already starts at 0.
     }
+    this.onAudioElement?.(element);
 
     const voice: Voice = { element, padId };
     this.voices.add(voice);

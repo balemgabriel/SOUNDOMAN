@@ -74,7 +74,9 @@ function isAllowedAudioFile(file: File): boolean {
   return hasAllowedExtension || allowedMimeTypes.has(file.type.toLowerCase());
 }
 
-export function useSoundboard() {
+export function useSoundboard(options?: {
+  onAudioElement?: (element: HTMLAudioElement) => void;
+}) {
   const [pads, setPads] = useState<PadConfig[]>(createDefaultPads);
   const [audioMeta, setAudioMeta] = useState<PadAudioMetaMap>(emptyAudioMeta);
   const [activePads, setActivePads] = useState<boolean[]>(
@@ -92,6 +94,8 @@ export function useSoundboard() {
   const blobsRef = useRef<Map<number, StoredAudio>>(new Map());
   const toastIdRef = useRef(0);
   const toastTimersRef = useRef<number[]>([]);
+  const audioTapRef = useRef(options?.onAudioElement);
+  audioTapRef.current = options?.onAudioElement;
 
   const pushToast = useCallback((text: string, tone: ToastTone = "default") => {
     const id = ++toastIdRef.current;
@@ -126,6 +130,7 @@ export function useSoundboard() {
         });
       },
       onError: (message) => pushToast(message, "danger"),
+      onAudioElement: (element) => audioTapRef.current?.(element),
     });
     engineRef.current = engine;
 
@@ -419,6 +424,7 @@ export function useSoundboard() {
     toasts,
     pendingConfig,
     hydrated,
+    notify: pushToast,
     triggerPad,
     uploadAudio,
     clearPad,
