@@ -30,6 +30,7 @@ export default function HomePage() {
           onClear={(id) => void board.clearPad(id)}
           onNameChange={board.setPadName}
           onVolumeChange={board.setPadVolume}
+          onAmbientChange={board.setPadAmbient}
           onRebind={board.beginRebind}
         />
 

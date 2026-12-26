@@ -48,6 +48,7 @@ export class AudioEngine {
     padId: number,
     source: Blob | string | null,
     volume: number,
+    options?: { loop?: boolean },
   ): boolean {
     let src = this.blobUrls.get(padId);
 
@@ -62,6 +63,12 @@ export class AudioEngine {
 
     if (!src) return false;
 
+    const loop = options?.loop === true;
+    if (loop) {
+      // Ambient loops should not stack on top of themselves.
+      this.stopPad(padId);
+    }
+
     const padVoices = [...this.voices].filter((v) => v.padId === padId);
     if (padVoices.length >= MAX_VOICES_PER_PAD) {
       this.removeVoice(padVoices[0]);
@@ -70,6 +77,7 @@ export class AudioEngine {
     const element = new Audio(src);
     element.preload = "auto";
     element.volume = clampVolume(volume);
+    element.loop = loop;
     try {
       element.currentTime = 0;
     } catch {
@@ -96,6 +104,10 @@ export class AudioEngine {
     });
 
     return true;
+  }
+
+  isPlaying(padId: number): boolean {
+    return [...this.voices].some((v) => v.padId === padId);
   }
 
   setVolume(padId: number, volume: number): void {

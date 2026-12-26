@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { Keyboard, Play, Trash2, Upload } from "lucide-react";
+import { Keyboard, Play, Repeat, Trash2, Upload } from "lucide-react";
 import { PRESS_STATE } from "@/lib/constants";
 import type { PadConfig } from "@/lib/types";
 import type { PadAudioMeta } from "@/hooks/useSoundboard";
@@ -17,6 +17,7 @@ interface SoundPadProps {
   onClear: () => void;
   onNameChange: (name: string) => void;
   onVolumeChange: (volume: number) => void;
+  onAmbientChange: (ambient: boolean) => void;
   onRebind: () => void;
 }
 
@@ -36,6 +37,7 @@ export function SoundPad({
   onClear,
   onNameChange,
   onVolumeChange,
+  onAmbientChange,
   onRebind,
 }: SoundPadProps) {
   const padNumber = String(pad.id + 1).padStart(2, "0");
@@ -45,25 +47,32 @@ export function SoundPad({
   return (
     <article className="flex flex-col border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000]">
       <div
-        className="flex items-center justify-between gap-2 border-b-4 border-black px-2.5 py-1.5"
+        className="flex items-center justify-between gap-1.5 border-b-4 border-black px-2 py-1"
         style={{ backgroundColor: accent }}
       >
-        <span className="font-mono text-xs font-black uppercase tracking-tight">
-          PAD {padNumber}
-        </span>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="font-mono text-[11px] font-black uppercase tracking-tight">
+            PAD {padNumber}
+          </span>
+          {pad.ambient && (
+            <span className="border border-black bg-black px-1 py-0.5 font-mono text-[9px] font-black uppercase leading-none text-[#C3F53C]">
+              AMB
+            </span>
+          )}
+        </div>
         <button
           type="button"
           onClick={onRebind}
           aria-label={`Rebind hotkey for pad ${padNumber}`}
           title="Click and press a key to rebind"
-          className={`flex min-h-[36px] min-w-[46px] items-center justify-center gap-1 border-2 border-black px-2 font-mono text-xs font-black uppercase shadow-[2px_2px_0px_0px_#000] ${PRESS_STATE} ${
+          className={`flex min-h-[32px] min-w-[42px] items-center justify-center gap-1 border-2 border-black px-1.5 font-mono text-[11px] font-black uppercase shadow-[2px_2px_0px_0px_#000] ${PRESS_STATE} ${
             isRebinding
               ? "animate-blink-hard bg-black text-[#C3F53C]"
               : "bg-white text-black hover:bg-[#F4F3EE]"
           }`}
         >
-          <Keyboard className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
-          {isRebinding ? "KEY..." : pad.hotkey.toUpperCase()}
+          <Keyboard className="h-3 w-3 stroke-[3]" aria-hidden="true" />
+          {isRebinding ? "..." : pad.hotkey.toUpperCase()}
         </button>
       </div>
 
@@ -77,12 +86,12 @@ export function SoundPad({
             backgroundColor: accent,
           } as PadStyle
         }
-        className={`relative flex min-h-[150px] w-full flex-col items-center justify-center gap-1.5 overflow-hidden border-b-4 border-black px-2 py-3 text-center text-black ${
+        className={`relative flex min-h-[92px] w-full flex-col items-center justify-center gap-1 overflow-hidden border-b-4 border-black px-2 py-2.5 text-center text-black sm:min-h-[104px] ${
           isPlaying ? "animate-pad-flash" : "transition-transform"
         }`}
       >
         <span
-          className="pointer-events-none absolute right-1.5 top-0 font-display text-6xl font-black leading-none opacity-15"
+          className="pointer-events-none absolute right-1 top-0 font-display text-5xl font-black leading-none opacity-15"
           aria-hidden="true"
         >
           {padNumber}
@@ -90,15 +99,15 @@ export function SoundPad({
 
         {isPlaying && (
           <span
-            className="pointer-events-none absolute bottom-2 left-0 right-0 flex h-8 items-end justify-center gap-1"
+            className="pointer-events-none absolute bottom-1.5 left-0 right-0 flex h-7 items-end justify-center gap-1"
             aria-hidden="true"
           >
             {[0, 1, 2, 3, 4].map((bar) => (
               <span
                 key={bar}
-                className="animate-eq w-2 bg-black"
+                className="animate-eq w-1.5 bg-black"
                 style={{
-                  height: `${14 + (bar % 3) * 7}px`,
+                  height: `${10 + (bar % 3) * 6}px`,
                   animationDelay: `${bar * 60}ms`,
                 }}
               />
@@ -106,28 +115,32 @@ export function SoundPad({
           </span>
         )}
 
-        <span className="flex h-10 w-10 items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0px_0px_#000]">
+        <span className="flex h-8 w-8 items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0px_0px_#000]">
           {hasAnySource ? (
-            <Play className="h-5 w-5 fill-black stroke-[2]" aria-hidden="true" />
+            <Play className="h-4 w-4 fill-black stroke-[2]" aria-hidden="true" />
           ) : (
-            <Upload className="h-5 w-5 stroke-[3]" aria-hidden="true" />
+            <Upload className="h-4 w-4 stroke-[3]" aria-hidden="true" />
           )}
         </span>
 
-        <span className="line-clamp-2 max-w-full break-words font-display text-base font-black uppercase leading-tight tracking-tight sm:text-lg">
+        <span className="line-clamp-2 max-w-full break-words font-display text-sm font-black uppercase leading-tight tracking-tight sm:text-base">
           {pad.name || `PAD ${padNumber}`}
         </span>
 
-        <span className="font-mono text-[10px] font-black uppercase tracking-wide">
+        <span className="font-mono text-[9px] font-black uppercase tracking-wide">
           {isPlaying
-            ? "▶ PLAYING"
+            ? pad.ambient
+              ? "∞ AMBIENT LOOP"
+              : "▶ PLAYING"
             : hasAnySource
-              ? "HIT TO PLAY"
+              ? pad.ambient
+                ? "AMBIENT / LOOP"
+                : "HIT TO PLAY"
               : "UPLOAD AUDIO"}
         </span>
       </button>
 
-      <div className="flex flex-1 flex-col gap-2.5 p-2.5">
+      <div className="flex flex-1 flex-col gap-2 p-2">
         <input
           type="text"
           value={pad.name}
@@ -135,11 +148,11 @@ export function SoundPad({
           placeholder={`PAD ${padNumber}`}
           maxLength={32}
           aria-label={`Label for pad ${padNumber}`}
-          className="min-h-[44px] w-full border-2 border-black bg-[#F4F3EE] px-2 font-display text-xs font-black uppercase tracking-tight outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
+          className="min-h-[38px] w-full border-2 border-black bg-[#F4F3EE] px-2 font-display text-[11px] font-black uppercase tracking-tight outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
         />
 
         <p
-          className="truncate font-mono text-[10px] font-bold uppercase text-black/70"
+          className="truncate font-mono text-[9px] font-bold uppercase text-black/70"
           title={meta.name ?? pad.audioUrl ?? "No audio loaded"}
         >
           {meta.hasAudio
@@ -149,10 +162,27 @@ export function SoundPad({
               : "NO AUDIO LOADED"}
         </p>
 
-        <div className="py-1">
-          <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] font-black uppercase">
-            <span>VOL</span>
-            <span>{volumePercent}%</span>
+        <div className="space-y-1">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-mono text-[9px] font-black uppercase">
+              <span>VOL</span>
+              <span>{volumePercent}%</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => onAmbientChange(!pad.ambient)}
+              aria-pressed={pad.ambient}
+              aria-label={`Toggle ambient loop for pad ${padNumber}`}
+              title={pad.ambient ? "Ambient loop ON" : "Set as ambient loop"}
+              className={`flex min-h-[30px] items-center gap-1 border-2 border-black px-1.5 font-mono text-[9px] font-black uppercase shadow-[2px_2px_0px_0px_#000] ${PRESS_STATE} ${
+                pad.ambient
+                  ? "bg-black text-[#C3F53C]"
+                  : "bg-white text-black hover:bg-[#C3F53C]"
+              }`}
+            >
+              <Repeat className="h-3 w-3 stroke-[3]" aria-hidden="true" />
+              AMB
+            </button>
           </div>
           <input
             type="range"
@@ -172,11 +202,11 @@ export function SoundPad({
           />
         </div>
 
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-1">
+        <div className="mt-auto grid grid-cols-2 gap-2 pt-0.5">
           <label
-            className={`flex min-h-[48px] items-center justify-center gap-1.5 border-2 border-black bg-[#00E5FF] px-1.5 font-display text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-[#C3F53C] ${PRESS_STATE}`}
+            className={`flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-black bg-[#00E5FF] px-1.5 font-display text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-[#C3F53C] ${PRESS_STATE}`}
           >
-            <Upload className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
+            <Upload className="h-3.5 w-3.5 shrink-0 stroke-[3]" aria-hidden="true" />
             LOAD
             <input
               type="file"
@@ -194,9 +224,9 @@ export function SoundPad({
           <button
             type="button"
             onClick={onClear}
-            className={`flex min-h-[48px] items-center justify-center gap-1.5 border-2 border-black bg-white px-1.5 font-display text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-[#FF5D8F] ${PRESS_STATE}`}
+            className={`flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-black bg-white px-1.5 font-display text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-[#FF5D8F] ${PRESS_STATE}`}
           >
-            <Trash2 className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
+            <Trash2 className="h-3.5 w-3.5 shrink-0 stroke-[3]" aria-hidden="true" />
             RESET
           </button>
         </div>

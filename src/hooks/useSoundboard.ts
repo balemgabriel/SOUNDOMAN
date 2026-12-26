@@ -88,6 +88,7 @@ export function useSoundboard() {
 
   const engineRef = useRef<AudioEngine | null>(null);
   const padsRef = useRef<PadConfig[]>(pads);
+  const activePadsRef = useRef<boolean[]>(activePads);
   const blobsRef = useRef<Map<number, StoredAudio>>(new Map());
   const toastIdRef = useRef(0);
   const toastTimersRef = useRef<number[]>([]);
@@ -120,6 +121,7 @@ export function useSoundboard() {
           if (current[padId] === playing) return current;
           const next = [...current];
           next[padId] = playing;
+          activePadsRef.current = next;
           return next;
         });
       },
@@ -183,9 +185,16 @@ export function useSoundboard() {
       const engine = engineRef.current;
       if (!pad || !engine) return;
 
+      if (pad.ambient && activePadsRef.current[id]) {
+        engine.stopPad(id);
+        return;
+      }
+
       const storedAudio = blobsRef.current.get(id);
       const source = storedAudio?.blob ?? pad.audioUrl ?? null;
-      const started = engine.play(id, source, pad.volume);
+      const started = engine.play(id, source, pad.volume, {
+        loop: pad.ambient,
+      });
 
       if (!started) {
         pushToast(`${pad.name.toUpperCase()} EMPTY — UPLOAD A SOUND`, "danger");
@@ -314,6 +323,27 @@ export function useSoundboard() {
     [updatePads],
   );
 
+  const setPadAmbient = useCallback(
+    (id: number, ambient: boolean) => {
+      updatePads((current) =>
+        current.map((pad) => (pad.id === id ? { ...pad, ambient } : pad)),
+      );
+
+      const pad = padsRef.current[id];
+      const engine = engineRef.current;
+      if (!pad || !engine || !activePadsRef.current[id]) return;
+
+      if (ambient) {
+        const storedAudio = blobsRef.current.get(id);
+        const source = storedAudio?.blob ?? pad.audioUrl ?? null;
+        engine.play(id, source, pad.volume, { loop: true });
+      } else {
+        engine.stopPad(id);
+      }
+    },
+    [updatePads],
+  );
+
   const beginRebind = useCallback(
     (id: number) => {
       setRebindingId(id);
@@ -399,6 +429,7 @@ export function useSoundboard() {
     clearPad,
     setPadName,
     setPadVolume,
+    setPadAmbient,
     beginRebind,
     cancelRebind,
     stopAll,

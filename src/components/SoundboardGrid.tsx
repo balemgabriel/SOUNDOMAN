@@ -16,6 +16,7 @@ interface SoundboardGridProps {
   onClear: (id: number) => void;
   onNameChange: (id: number, name: string) => void;
   onVolumeChange: (id: number, volume: number) => void;
+  onAmbientChange: (id: number, ambient: boolean) => void;
   onRebind: (id: number) => void;
 }
 
@@ -29,6 +30,7 @@ export function SoundboardGrid({
   onClear,
   onNameChange,
   onVolumeChange,
+  onAmbientChange,
   onRebind,
 }: SoundboardGridProps) {
   return (
@@ -51,7 +53,7 @@ export function SoundboardGrid({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
         {PAD_IDS.map((id) => (
           <SoundPad
             key={id}
@@ -65,6 +67,7 @@ export function SoundboardGrid({
             onClear={() => onClear(id)}
             onNameChange={(name) => onNameChange(id, name)}
             onVolumeChange={(volume) => onVolumeChange(id, volume)}
+            onAmbientChange={(ambient) => onAmbientChange(id, ambient)}
             onRebind={() => onRebind(id)}
           />
         ))}
@@ -72,8 +75,8 @@ export function SoundboardGrid({
 
       <div className="flex flex-wrap items-center gap-2 border-2 border-black bg-[#00E5FF] px-3 py-2 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_#000]">
         <Zap className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
-        CLICK A PAD OR HIT ITS KEY • CLICK A KEY BADGE TO REBIND • AUDIO SAVED
-        LOCALLY IN YOUR BROWSER
+        HIT A PAD OR ITS KEY • REBIND WITH THE KEY BADGE • AMB = LOOPING AMBIENT
+        SOUND • AUDIO SAVED LOCALLY
       </div>
     </section>
   );

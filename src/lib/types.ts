@@ -3,6 +3,7 @@ export interface PadConfig {
   name: string;
   hotkey: string;
   volume: number;
+  ambient: boolean;
   audioUrl?: string;
 }
 

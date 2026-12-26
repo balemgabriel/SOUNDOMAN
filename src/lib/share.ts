@@ -16,6 +16,7 @@ export function buildShareConfig(
       name: pad.name,
       hotkey: pad.hotkey,
       volume: pad.volume,
+      ambient: pad.ambient,
       ...(sanitizeAudioUrl(pad.audioUrl)
         ? { audioUrl: sanitizeAudioUrl(pad.audioUrl) }
         : {}),

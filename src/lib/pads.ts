@@ -17,6 +17,7 @@ export function createDefaultPads(): PadConfig[] {
     name: defaultPadName(id),
     hotkey: DEFAULT_HOTKEYS[id],
     volume: 1,
+    ambient: false,
   }));
 }
 
@@ -85,6 +86,7 @@ export function normalizePadConfig(
     name,
     hotkey,
     volume: clampVolume(input.volume),
+    ambient: input.ambient === true,
     ...(sanitizeAudioUrl(input.audioUrl)
       ? { audioUrl: sanitizeAudioUrl(input.audioUrl) }
       : {}),

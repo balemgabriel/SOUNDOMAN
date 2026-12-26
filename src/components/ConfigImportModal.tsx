@@ -87,11 +87,18 @@ export function ConfigImportModal({
                   <p className="mt-1 truncate font-display text-[10px] font-black uppercase">
                     {pad.name}
                   </p>
-                  {pad.audioUrl && (
-                    <p className="mt-0.5 font-mono text-[9px] font-black uppercase text-black/60">
-                      URL AUDIO
-                    </p>
-                  )}
+                  <div className="mt-0.5 flex flex-wrap gap-1">
+                    {pad.ambient && (
+                      <span className="font-mono text-[9px] font-black uppercase text-black/70">
+                        AMB
+                      </span>
+                    )}
+                    {pad.audioUrl && (
+                      <span className="font-mono text-[9px] font-black uppercase text-black/60">
+                        URL AUDIO
+                      </span>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
