@@ -55,7 +55,7 @@ export class PartyHost {
     this.participants.set("host", this.host);
     this.capture = new PartyAudioCapture((data) => {
       if (this.destroyed || !this.client?.connected) return;
-      this.client.publish(this.topics.audio, data, { qos: 0 });
+      this.client.publish(this.topics.audio, data as unknown as Buffer, { qos: 0 });
     });
     this.emitState();
   }
@@ -119,7 +119,7 @@ export class PartyHost {
         this.participants.set(msg.from, participant);
         const system = createSystemMessage(`${participant.name} joined the party`);
         this.appendChat(system);
-        this.publish({ type: "chat", message: system });
+        this.publish({ type: "chat", from: "host", message: system });
         this.publish({
           type: "welcome",
           from: "host",
@@ -144,10 +144,17 @@ export class PartyHost {
       }
       case "chat": {
         const sender = this.participants.get(msg.from);
-        if (!sender || !msg.message?.text?.trim()) return;
-        const message = createChatMessage(sender, msg.message.text);
-        this.appendChat(message);
-        this.publish({ type: "chat", message });
+        if (!sender) return;
+        const incoming = msg.message;
+        if (!incoming?.id || !incoming.text?.trim()) return;
+        // Guests publish chat directly to the shared topic; host only records it.
+        this.appendChat({
+          ...incoming,
+          senderId: sender.id,
+          senderName: sender.name,
+          senderColor: sender.color,
+          text: incoming.text.trim().slice(0, 300),
+        });
         break;
       }
       case "bye": {
@@ -156,7 +163,7 @@ export class PartyHost {
         this.participants.delete(msg.from);
         const system = createSystemMessage(`${leaving.name} left the party`);
         this.appendChat(system);
-        this.publish({ type: "chat", message: system });
+        this.publish({ type: "chat", from: "host", message: system });
         this.publishState();
         break;
       }
@@ -224,7 +231,7 @@ export class PartyHost {
     if (!trimmed) return;
     const message = createChatMessage(this.host, trimmed);
     this.appendChat(message);
-    this.publish({ type: "chat", message });
+    this.publish({ type: "chat", from: "host", message });
   }
 
   destroy(): void {

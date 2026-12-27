@@ -37,6 +37,11 @@ export function useListeningParty({
   const [status, setStatus] = useState<ListenerStatus>("connecting");
   const [audioStatus, setAudioStatus] =
     useState<ListenerAudioStatus>("waiting");
+  const statusRef = useRef<ListenerStatus>("connecting");
+  const setStatusSafe = useCallback((next: ListenerStatus) => {
+    statusRef.current = next;
+    setStatus(next);
+  }, []);
   const [host, setHost] = useState<Participant | null>(null);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [chat, setChat] = useState<ChatMessage[]>([]);
@@ -92,8 +97,8 @@ export function useListeningParty({
         );
         clearWelcomeTimer();
         welcomeTimer = window.setTimeout(() => {
-          if (cancelled || status === "connected") return;
-          setStatus("error");
+          if (cancelled || statusRef.current === "connected") return;
+          setStatusSafe("error");
           onErrorRef.current("PARTY NOT FOUND OR HOST IS OFFLINE");
         }, 10000);
       });
@@ -122,7 +127,7 @@ export function useListeningParty({
           setHost(msg.host);
           setParticipants(msg.participants);
           setChat(msg.chat);
-          setStatus("connected");
+          setStatusSafe("connected");
           break;
         }
         case "state": {
@@ -141,7 +146,7 @@ export function useListeningParty({
         }
         case "end": {
           clearWelcomeTimer();
-          setStatus("ended");
+          setStatusSafe("ended");
           break;
         }
       }
@@ -150,15 +155,13 @@ export function useListeningParty({
     client.on("error", (error) => {
       if (cancelled) return;
       clearWelcomeTimer();
-      setStatus("error");
+      setStatusSafe("error");
       onErrorRef.current(`PARTY CONNECTION ERROR: ${error.message}`);
     });
 
     client.on("close", () => {
       if (cancelled) return;
-      setStatus((current) =>
-        current === "ended" ? "ended" : "connecting",
-      );
+      setStatusSafe(statusRef.current === "ended" ? "ended" : "connecting");
     });
 
     return () => {
@@ -217,19 +220,21 @@ export function useListeningParty({
       const trimmed = text.trim().slice(0, 300);
       const client = clientRef.current;
       if (!trimmed || !client?.connected) return;
+      const message: ChatMessage = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        senderId: selfId,
+        senderName: identityRef.current.name,
+        senderColor: identityRef.current.color,
+        text: trimmed,
+        timestamp: Date.now(),
+      };
+      setChat((current) => [...current, message].slice(-80));
       client.publish(
         partyTopics(partyId).msg,
         JSON.stringify({
           type: "chat",
           from: selfId,
-          message: {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-            senderId: selfId,
-            senderName: identityRef.current.name,
-            senderColor: identityRef.current.color,
-            text: trimmed,
-            timestamp: Date.now(),
-          },
+          message,
         } satisfies RelayMessage),
         { qos: 0 },
       );

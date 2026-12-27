@@ -38,7 +38,7 @@ export type RelayMessage =
   | { type: "identity"; from: string; name: string; color: string }
   | { type: "bye"; from: string }
   | { type: "end"; from: string }
-  | { type: "chat"; message: ChatMessage }
+  | { type: "chat"; from: string; message: ChatMessage }
   | {
       type: "welcome";
       from: string;
