@@ -35,7 +35,10 @@ export function MainMenu() {
 
   return (
     <div className="dot-grid flex min-h-screen flex-col bg-[var(--bg)]">
-      <header className="border-b-4 border-black bg-[var(--lime)]">
+      <header
+        className="bitmap-surface relative border-b-4 border-black bg-[var(--lime)] text-black [--bg:#F4F3EE] [--fg:#000000] [--surface:#FFFFFF] [--surface-muted:#F4F3EE] [--border:#000000] [--shadow:#000000] [--shadow-soft:rgba(0,0,0,0.15)] [--dot:rgba(0,0,0,0.14)] [--lime:#C3F53C] [--yellow:#FFDE00]"
+        style={{ ["--bitmap-dir" as string]: "to right", ["--bitmap-shade" as string]: "oklch(from #C3F53C calc(l * 0.80) calc(c * 1.12) h)" }}
+      >
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center border-4 border-black bg-[var(--bg)] shadow-[4px_4px_0px_0px_var(--shadow)]">
@@ -73,7 +76,8 @@ export function MainMenu() {
         <div className="grid gap-6 md:grid-cols-2">
           <Link
             href="/soundboard"
-            className={`group flex flex-col justify-between border-4 border-black bg-[var(--lime)] p-5 shadow-[8px_8px_0px_0px_var(--shadow)] hover:bg-[var(--yellow)] sm:p-6 ${PRESS_STATE}`}
+            className={`bitmap-surface group relative flex flex-col justify-between border-4 border-black bg-[var(--lime)] p-5 shadow-[8px_8px_0px_0px_var(--shadow)] hover:bg-[var(--yellow)] hover:[--bitmap-shade:oklch(from_#FFDE00_calc(l*0.80)_calc(c*1.1)_h)] sm:p-6 ${PRESS_STATE}`}
+            style={{ ["--bitmap-dir" as string]: "to bottom", ["--bitmap-shade" as string]: "oklch(from #C3F53C calc(l * 0.80) calc(c * 1.12) h)" }}
           >
             <div>
               <div className="flex items-start justify-between gap-3">
@@ -101,7 +105,10 @@ export function MainMenu() {
             </div>
           </Link>
 
-          <div className="flex flex-col justify-between border-4 border-black bg-[#00E5FF] p-5 shadow-[8px_8px_0px_0px_var(--shadow)] sm:p-6">
+          <div
+            className="bitmap-surface relative flex flex-col justify-between border-4 border-black bg-[#00E5FF] p-5 shadow-[8px_8px_0px_0px_var(--shadow)] sm:p-6"
+            style={{ ["--bitmap-dir" as string]: "to bottom", ["--bitmap-shade" as string]: "oklch(from #00E5FF calc(l * 0.80) calc(c * 1.1) h)" }}
+          >
             <div>
               <div className="flex items-start justify-between gap-3">
                 <span className="flex h-14 w-14 items-center justify-center border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">

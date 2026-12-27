@@ -32,7 +32,10 @@ export function PartyHostBar({
   panelOpen,
 }: PartyHostBarProps) {
   return (
-    <div className="border-b-4 border-black bg-[var(--lime)]">
+    <div
+      className="bitmap-surface relative border-b-4 border-black bg-[var(--lime)]"
+      style={{ ["--bitmap-dir" as string]: "to right", ["--bitmap-shade" as string]: "oklch(from #C3F53C calc(l * 0.80) calc(c * 1.12) h)" }}
+    >
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-2.5 px-4 py-2.5 sm:px-6">
         <span className="flex min-h-[36px] items-center gap-2 border-2 border-[var(--border)] bg-black px-2.5 font-mono text-xs font-black uppercase text-[var(--lime)]">
           <Radio className="h-4 w-4 stroke-[3]" aria-hidden="true" />

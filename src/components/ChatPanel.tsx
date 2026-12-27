@@ -37,7 +37,10 @@ export function ChatPanel({
 
   return (
     <div className="flex flex-col border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
-      <div className="flex items-center gap-2 border-b-4 border-black bg-[var(--yellow)] px-3 py-1.5">
+      <div
+        className="bitmap-surface relative flex items-center gap-2 border-b-4 border-black bg-[var(--yellow)] px-3 py-1.5"
+        style={{ ["--bitmap-dir" as string]: "to right", ["--bitmap-shade" as string]: "oklch(from #FFDE00 calc(l * 0.80) calc(c * 1.1) h)" }}
+      >
         <MessageSquare className="h-4 w-4 stroke-[3]" aria-hidden="true" />
         <span className="font-display text-xs font-black uppercase tracking-tight">
           PARTY CHAT

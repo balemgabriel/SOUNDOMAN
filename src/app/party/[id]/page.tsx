@@ -94,7 +94,10 @@ export default function ListeningPartyPage() {
 
   return (
     <div className="dot-grid min-h-screen bg-[var(--bg)]">
-      <header className="sticky top-0 z-30 border-b-4 border-black bg-[#00E5FF]">
+      <header
+        className="bitmap-surface sticky top-0 z-30 border-b-4 border-black bg-[#00E5FF] text-black [--bg:#F4F3EE] [--fg:#000000] [--surface:#FFFFFF] [--surface-muted:#F4F3EE] [--border:#000000] [--shadow:#000000] [--shadow-soft:rgba(0,0,0,0.15)] [--dot:rgba(0,0,0,0.14)] [--lime:#C3F53C] [--yellow:#FFDE00]"
+        style={{ ["--bitmap-dir" as string]: "to right", ["--bitmap-shade" as string]: "oklch(from #00E5FF calc(l * 0.80) calc(c * 1.1) h)" }}
+      >
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
           <Link
             href="/"

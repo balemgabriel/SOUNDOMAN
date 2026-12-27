@@ -34,7 +34,10 @@ export function ConfigImportModal({
         aria-labelledby="config-import-title"
         className="max-h-[90vh] w-full max-w-xl overflow-y-auto border-4 border-[var(--border)] bg-[var(--bg)] shadow-[8px_8px_0px_0px_var(--lime)]"
       >
-        <div className="flex items-center justify-between gap-3 border-b-4 border-black bg-[var(--lime)] px-4 py-3">
+        <div
+          className="bitmap-surface relative flex items-center justify-between gap-3 border-b-4 border-black bg-[var(--lime)] px-4 py-3"
+          style={{ ["--bitmap-dir" as string]: "to right", ["--bitmap-shade" as string]: "oklch(from #C3F53C calc(l * 0.80) calc(c * 1.12) h)" }}
+        >
           <div className="flex items-center gap-2">
             <Link2 className="h-5 w-5 stroke-[3]" aria-hidden="true" />
             <h2

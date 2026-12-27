@@ -27,7 +27,10 @@ export function TopBar({
   panelOpen = false,
 }: TopBarProps) {
   return (
-    <header className="sticky top-0 z-30 border-b-4 border-[var(--border)] bg-[var(--bg)]">
+    <header
+      className="bitmap-surface sticky top-0 z-30 border-b-4 border-black bg-[#F4F3EE] text-black [--bg:#F4F3EE] [--fg:#000000] [--surface:#FFFFFF] [--surface-muted:#F4F3EE] [--border:#000000] [--shadow:#000000] [--shadow-soft:rgba(0,0,0,0.15)] [--dot:rgba(0,0,0,0.14)] [--lime:#C3F53C] [--yellow:#FFDE00]"
+      style={{ ["--bitmap-dir" as string]: "to right", ["--bitmap-shade" as string]: "oklch(from #F4F3EE calc(l * 0.82) calc(c * 1.4) h)" }}
+    >
       <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-center gap-3">
           <Link

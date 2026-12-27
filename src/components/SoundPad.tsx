@@ -101,9 +101,11 @@ export function SoundPad({
           {
             "--pad-accent": accent,
             backgroundColor: accent,
+            "--bitmap-dir": "to bottom",
+            "--bitmap-shade": `oklch(from ${accent} calc(l * 0.80) calc(c * 1.14) h)`,
           } as PadStyle
         }
-        className={`relative flex min-h-[92px] w-full flex-col items-center justify-center gap-1 overflow-hidden border-b-4 border-[var(--border)] px-2 py-2.5 text-center text-[var(--fg)] sm:min-h-[104px] ${
+        className={`bitmap-surface relative flex min-h-[92px] w-full flex-col items-center justify-center gap-1 overflow-hidden border-b-4 border-[var(--border)] px-2 py-2.5 text-center text-[var(--fg)] sm:min-h-[104px] ${
           isPlaying ? "brightness-[0.92]" : "transition-transform"
         }`}
       >
