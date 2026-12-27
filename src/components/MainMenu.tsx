@@ -35,7 +35,7 @@ export function MainMenu() {
 
   return (
     <div className="dot-grid flex min-h-screen flex-col bg-[var(--bg)]">
-      <header className="border-b-4 border-black bg-[#C3F53C]">
+      <header className="border-b-4 border-black bg-[var(--lime)]">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center border-4 border-black bg-[var(--bg)] shadow-[4px_4px_0px_0px_var(--shadow)]">
@@ -56,7 +56,7 @@ export function MainMenu() {
 
       <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
         <div className="flex flex-col gap-3">
-          <span className="w-fit border-2 border-black bg-[#FFDE00] px-2.5 py-1 font-mono text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)]">
+          <span className="w-fit border-2 border-black bg-[var(--yellow)] px-2.5 py-1 font-mono text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)]">
             PICK YOUR MODE
           </span>
           <h2 className="font-display text-3xl font-black uppercase leading-[0.95] tracking-tight sm:text-5xl">
@@ -73,14 +73,14 @@ export function MainMenu() {
         <div className="grid gap-6 md:grid-cols-2">
           <Link
             href="/soundboard"
-            className={`group flex flex-col justify-between border-4 border-black bg-[#C3F53C] p-5 shadow-[8px_8px_0px_0px_var(--shadow)] hover:bg-[#FFDE00] sm:p-6 ${PRESS_STATE}`}
+            className={`group flex flex-col justify-between border-4 border-black bg-[var(--lime)] p-5 shadow-[8px_8px_0px_0px_var(--shadow)] hover:bg-[var(--yellow)] sm:p-6 ${PRESS_STATE}`}
           >
             <div>
               <div className="flex items-start justify-between gap-3">
                 <span className="flex h-14 w-14 items-center justify-center border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
                   <Volume2 className="h-7 w-7 stroke-[3]" aria-hidden="true" />
                 </span>
-                <span className="border-2 border-[var(--border)] bg-black px-2 py-1 font-mono text-[10px] font-black uppercase text-[#C3F53C]">
+                <span className="border-2 border-[var(--border)] bg-black px-2 py-1 font-mono text-[10px] font-black uppercase text-[var(--lime)]">
                   01
                 </span>
               </div>
@@ -137,7 +137,7 @@ export function MainMenu() {
                   }}
                   placeholder="6-LETTER CODE / URL"
                   aria-label="Party code or invite link"
-                  className="min-h-[48px] min-w-0 flex-1 border-4 border-black bg-[var(--surface)] px-3 font-mono text-xs font-black uppercase outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
+                  className="min-h-[48px] min-w-0 flex-1 border-4 border-black bg-[var(--surface)] px-3 font-mono text-xs font-black uppercase outline-none placeholder:text-black/40 focus:bg-[var(--yellow)]"
                 />
                 <button
                   type="submit"

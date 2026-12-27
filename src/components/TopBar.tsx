@@ -34,7 +34,7 @@ export function TopBar({
             href="/"
             aria-label="Back to main menu"
             title="Main menu"
-            className={`flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-[#C3F53C] shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#FFDE00] ${PRESS_STATE}`}
+            className={`flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-[var(--lime)] shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[var(--yellow)] ${PRESS_STATE}`}
           >
             <Volume2 className="h-6 w-6 stroke-[3]" aria-hidden="true" />
           </Link>
@@ -76,7 +76,7 @@ export function TopBar({
             <button
               type="button"
               onClick={onTogglePartyPanel}
-              className={`flex min-h-[48px] items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-3.5 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#C3F53C] ${PRESS_STATE}`}
+              className={`flex min-h-[48px] items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-3.5 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[var(--lime)] ${PRESS_STATE}`}
             >
               <Users className="h-4 w-4 stroke-[3]" aria-hidden="true" />
               {panelOpen ? "HIDE PARTY" : `PARTY (${listenerCount + 1})`}
@@ -86,7 +86,7 @@ export function TopBar({
               <button
                 type="button"
                 onClick={onHostParty}
-                className={`flex min-h-[48px] items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-3.5 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#C3F53C] ${PRESS_STATE}`}
+                className={`flex min-h-[48px] items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-3.5 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[var(--lime)] ${PRESS_STATE}`}
               >
                 <Radio className="h-4 w-4 stroke-[3]" aria-hidden="true" />
                 HOST PARTY
@@ -97,7 +97,7 @@ export function TopBar({
           <button
             type="button"
             onClick={onExportLink}
-            className={`flex min-h-[48px] items-center justify-center gap-2 border-4 border-black bg-[#C3F53C] px-3.5 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#FFDE00] sm:px-4 sm:text-sm ${PRESS_STATE}`}
+            className={`flex min-h-[48px] items-center justify-center gap-2 border-4 border-black bg-[var(--lime)] px-3.5 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[var(--yellow)] sm:px-4 sm:text-sm ${PRESS_STATE}`}
           >
             <Link2 className="h-4 w-4 stroke-[3]" aria-hidden="true" />
             SHARE / EXPORT LINK

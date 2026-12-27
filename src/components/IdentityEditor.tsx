@@ -38,7 +38,7 @@ export function IdentityEditor({
             maxLength={20}
             placeholder="GUEST"
             aria-label="Display name"
-            className="min-h-[44px] w-full border-2 border-black bg-[var(--bg)] px-2.5 font-display text-xs font-black uppercase outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
+            className="min-h-[44px] w-full border-2 border-black bg-[var(--bg)] px-2.5 font-display text-xs font-black uppercase outline-none placeholder:text-black/40 focus:bg-[var(--yellow)]"
           />
         </label>
 

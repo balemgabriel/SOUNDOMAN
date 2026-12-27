@@ -47,7 +47,7 @@ export function SoundboardGrid({
             TEN INSTANT PADS
           </h2>
         </div>
-        <div className="flex items-center gap-2 border-2 border-black bg-[#FFDE00] px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)]">
+        <div className="flex items-center gap-2 border-2 border-black bg-[var(--yellow)] px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)]">
           <Keyboard className="h-4 w-4 stroke-[3]" aria-hidden="true" />
           HOTKEYS 1-0
         </div>

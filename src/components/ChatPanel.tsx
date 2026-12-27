@@ -37,7 +37,7 @@ export function ChatPanel({
 
   return (
     <div className="flex flex-col border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
-      <div className="flex items-center gap-2 border-b-4 border-black bg-[#FFDE00] px-3 py-1.5">
+      <div className="flex items-center gap-2 border-b-4 border-black bg-[var(--yellow)] px-3 py-1.5">
         <MessageSquare className="h-4 w-4 stroke-[3]" aria-hidden="true" />
         <span className="font-display text-xs font-black uppercase tracking-tight">
           PARTY CHAT
@@ -100,12 +100,12 @@ export function ChatPanel({
           maxLength={300}
           disabled={disabled}
           aria-label="Chat message"
-          className="min-h-[44px] min-w-0 flex-1 border-2 border-black bg-[var(--surface)] px-2.5 font-mono text-xs font-bold uppercase outline-none placeholder:text-black/40 focus:bg-[#FFDE00] disabled:opacity-50"
+          className="min-h-[44px] min-w-0 flex-1 border-2 border-black bg-[var(--surface)] px-2.5 font-mono text-xs font-bold uppercase outline-none placeholder:text-black/40 focus:bg-[var(--yellow)] disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={disabled || !draft.trim()}
-          className={`flex min-h-[44px] items-center justify-center gap-1.5 border-2 border-black bg-[#C3F53C] px-3 font-display text-xs font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)] hover:bg-[#00E5FF] disabled:opacity-50 ${PRESS_STATE}`}
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 border-2 border-black bg-[var(--lime)] px-3 font-display text-xs font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)] hover:bg-[#00E5FF] disabled:opacity-50 ${PRESS_STATE}`}
         >
           <Send className="h-4 w-4 stroke-[3]" aria-hidden="true" />
           SEND

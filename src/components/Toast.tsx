@@ -8,8 +8,8 @@ interface ToastStackProps {
 }
 
 const TONE_STYLES: Record<ToastTone, string> = {
-  default: "bg-[#FFDE00]",
-  success: "bg-[#C3F53C]",
+  default: "bg-[var(--yellow)]",
+  success: "bg-[var(--lime)]",
   danger: "bg-[#FF5D8F]",
 };
 

@@ -32,9 +32,9 @@ export function ConfigImportModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="config-import-title"
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto border-4 border-[var(--border)] bg-[var(--bg)] shadow-[8px_8px_0px_0px_#C3F53C]"
+        className="max-h-[90vh] w-full max-w-xl overflow-y-auto border-4 border-[var(--border)] bg-[var(--bg)] shadow-[8px_8px_0px_0px_var(--lime)]"
       >
-        <div className="flex items-center justify-between gap-3 border-b-4 border-black bg-[#C3F53C] px-4 py-3">
+        <div className="flex items-center justify-between gap-3 border-b-4 border-black bg-[var(--lime)] px-4 py-3">
           <div className="flex items-center gap-2">
             <Link2 className="h-5 w-5 stroke-[3]" aria-hidden="true" />
             <h2
@@ -108,7 +108,7 @@ export function ConfigImportModal({
             <button
               type="button"
               onClick={() => onApply("merge")}
-              className={`flex min-h-[56px] items-center justify-center gap-2 border-4 border-black bg-[#C3F53C] px-3 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#FFDE00] ${PRESS_STATE}`}
+              className={`flex min-h-[56px] items-center justify-center gap-2 border-4 border-black bg-[var(--lime)] px-3 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[var(--yellow)] ${PRESS_STATE}`}
             >
               <Layers className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
               MERGE (KEEP LOCAL AUDIO)

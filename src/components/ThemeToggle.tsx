@@ -63,7 +63,7 @@ export function ThemeToggle() {
             : "-translate-y-6 -rotate-90 scale-50 opacity-0"
         }`}
       >
-        <Moon className="h-5 w-5 stroke-[2.5] text-[#C3F53C]" aria-hidden="true" />
+        <Moon className="h-5 w-5 stroke-[2.5] text-[var(--lime)]" aria-hidden="true" />
       </span>
       <span
         className={`absolute transition-all duration-300 ${
@@ -72,7 +72,7 @@ export function ThemeToggle() {
             : "translate-y-0 rotate-0 scale-100 opacity-100"
         }`}
       >
-        <Sun className="h-5 w-5 stroke-[2.5] text-[#FFDE00]" aria-hidden="true" />
+        <Sun className="h-5 w-5 stroke-[2.5] text-[var(--yellow)]" aria-hidden="true" />
       </span>
       <span className="sr-only">
         {mounted ? (isDark ? "Dark mode" : "Light mode") : "Theme"}

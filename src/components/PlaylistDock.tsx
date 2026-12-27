@@ -89,12 +89,12 @@ export function PlaylistDock({
             placeholder="PASTE SPOTIFY OR YOUTUBE PLAYLIST URL..."
             aria-label="Spotify or YouTube playlist URL"
             spellCheck={false}
-            className="min-h-[52px] w-full flex-1 border-4 border-black bg-[var(--surface)] px-3 font-mono text-xs font-bold uppercase shadow-[4px_4px_0px_0px_var(--shadow)] outline-none placeholder:text-black/40 focus:bg-[#FFDE00] sm:text-sm"
+            className="min-h-[52px] w-full flex-1 border-4 border-black bg-[var(--surface)] px-3 font-mono text-xs font-bold uppercase shadow-[4px_4px_0px_0px_var(--shadow)] outline-none placeholder:text-black/40 focus:bg-[var(--yellow)] sm:text-sm"
           />
           <div className="flex gap-3">
             <button
               type="submit"
-              className={`flex min-h-[52px] flex-1 items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-5 font-display text-sm font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#C3F53C] sm:flex-none ${PRESS_STATE}`}
+              className={`flex min-h-[52px] flex-1 items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-5 font-display text-sm font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[var(--lime)] sm:flex-none ${PRESS_STATE}`}
             >
               LOAD PLAYLIST
             </button>
@@ -125,9 +125,9 @@ export function PlaylistDock({
 
       {parsedPlaylist ? (
         <div className="border-4 border-[var(--border)] bg-black shadow-[6px_6px_0px_0px_var(--shadow)]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-black bg-[#C3F53C] px-3 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-black bg-[var(--lime)] px-3 py-2">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="shrink-0 border-2 border-[var(--border)] bg-black px-2 py-0.5 font-mono text-[11px] font-black uppercase text-[#C3F53C]">
+              <span className="shrink-0 border-2 border-[var(--border)] bg-black px-2 py-0.5 font-mono text-[11px] font-black uppercase text-[var(--lime)]">
                 {platformLabel(parsedPlaylist.platform)}
               </span>
               <span className="truncate font-mono text-[11px] font-bold uppercase">
@@ -161,7 +161,7 @@ export function PlaylistDock({
           />
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center gap-3 border-4 border-black bg-[#FFDE00] px-4 py-10 text-center shadow-[6px_6px_0px_0px_var(--shadow)]">
+        <div className="flex flex-col items-center justify-center gap-3 border-4 border-black bg-[var(--yellow)] px-4 py-10 text-center shadow-[6px_6px_0px_0px_var(--shadow)]">
           <div className="flex h-14 w-14 items-center justify-center border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
             <Music2 className="h-7 w-7 stroke-[3]" aria-hidden="true" />
           </div>

@@ -99,7 +99,7 @@ export default function ListeningPartyPage() {
           <Link
             href="/"
             aria-label="Back to main menu"
-            className={`flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#C3F53C] ${PRESS_STATE}`}
+            className={`flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[var(--lime)] ${PRESS_STATE}`}
           >
             <ArrowLeft className="h-6 w-6 stroke-[3]" aria-hidden="true" />
           </Link>
@@ -116,9 +116,9 @@ export default function ListeningPartyPage() {
             <div
               className={`flex min-h-[40px] items-center gap-2 border-2 border-[var(--border)] px-2.5 font-mono text-[11px] font-black uppercase ${
                 party.status === "connected"
-                  ? "bg-[#C3F53C]"
+                  ? "bg-[var(--lime)]"
                   : party.status === "connecting"
-                    ? "bg-[#FFDE00]"
+                    ? "bg-[var(--yellow)]"
                     : "bg-[#FF5D8F]"
               }`}
               aria-live="polite"
@@ -132,14 +132,14 @@ export default function ListeningPartyPage() {
 
       <main className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
         {party.audioStatus === "blocked" && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-4 border-black bg-[#FFDE00] p-4 shadow-[4px_4px_0px_0px_var(--shadow)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-4 border-black bg-[var(--yellow)] p-4 shadow-[4px_4px_0px_0px_var(--shadow)]">
             <p className="font-display text-sm font-black uppercase">
               BROWSER BLOCKED AUTOPLAY — TAP TO HEAR THE PARTY
             </p>
             <button
               type="button"
               onClick={party.enableAudio}
-              className={`flex min-h-[44px] items-center gap-2 border-4 border-black bg-[#C3F53C] px-4 font-display text-xs font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)] ${PRESS_STATE}`}
+              className={`flex min-h-[44px] items-center gap-2 border-4 border-black bg-[var(--lime)] px-4 font-display text-xs font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)] ${PRESS_STATE}`}
             >
               <Headphones className="h-4 w-4 stroke-[3]" aria-hidden="true" />
               ENABLE AUDIO
@@ -150,7 +150,7 @@ export default function ListeningPartyPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col gap-6">
             <section className="border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
-              <div className="flex items-center gap-2 border-b-4 border-black bg-[#C3F53C] px-3 py-1.5">
+              <div className="flex items-center gap-2 border-b-4 border-black bg-[var(--lime)] px-3 py-1.5">
                 <Volume2 className="h-4 w-4 stroke-[3]" aria-hidden="true" />
                 <span className="font-display text-xs font-black uppercase tracking-tight">
                   YOUR PARTY SOUND
@@ -188,7 +188,7 @@ export default function ListeningPartyPage() {
                   className={`flex min-h-[48px] w-full items-center justify-center gap-2 border-4 border-[var(--border)] px-4 font-display text-xs font-black uppercase shadow-[4px_4px_0px_0px_var(--shadow)] ${PRESS_STATE} ${
                     muted
                       ? "bg-[#FF5D8F] hover:bg-[#ff427f]"
-                      : "bg-[#00E5FF] hover:bg-[#C3F53C]"
+                      : "bg-[#00E5FF] hover:bg-[var(--lime)]"
                   }`}
                 >
                   {muted ? (

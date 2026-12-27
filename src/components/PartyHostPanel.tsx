@@ -32,9 +32,9 @@ export function PartyHostBar({
   panelOpen,
 }: PartyHostBarProps) {
   return (
-    <div className="border-b-4 border-black bg-[#C3F53C]">
+    <div className="border-b-4 border-black bg-[var(--lime)]">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-2.5 px-4 py-2.5 sm:px-6">
-        <span className="flex min-h-[36px] items-center gap-2 border-2 border-[var(--border)] bg-black px-2.5 font-mono text-xs font-black uppercase text-[#C3F53C]">
+        <span className="flex min-h-[36px] items-center gap-2 border-2 border-[var(--border)] bg-black px-2.5 font-mono text-xs font-black uppercase text-[var(--lime)]">
           <Radio className="h-4 w-4 stroke-[3]" aria-hidden="true" />
           PARTY LIVE: {partyId}
         </span>
@@ -122,7 +122,7 @@ export function PartyHostPanel({
         </button>
       </div>
 
-      <div className="border-2 border-black bg-[#FFDE00] p-2.5">
+      <div className="border-2 border-black bg-[var(--yellow)] p-2.5">
         <p className="mb-1 font-mono text-[10px] font-black uppercase">
           INVITE LINK
         </p>
