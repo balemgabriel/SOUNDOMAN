@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Headphones, Radio, Volume2 } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { PRESS_STATE } from "@/lib/constants";
 import { extractPartyId } from "@/lib/party-protocol";
 
@@ -33,26 +34,29 @@ export function MainMenu() {
   }
 
   return (
-    <div className="dot-grid flex min-h-screen flex-col bg-[#F4F3EE]">
+    <div className="dot-grid flex min-h-screen flex-col bg-[var(--bg)]">
       <header className="border-b-4 border-black bg-[#C3F53C]">
-        <div className="mx-auto flex max-w-[1200px] items-center gap-3 px-4 py-4 sm:px-6">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center border-4 border-black bg-[#F4F3EE] shadow-[4px_4px_0px_0px_#000]">
-            <Volume2 className="h-7 w-7 stroke-[3]" aria-hidden="true" />
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center border-4 border-black bg-[var(--bg)] shadow-[4px_4px_0px_0px_var(--shadow)]">
+              <Volume2 className="h-7 w-7 stroke-[3]" aria-hidden="true" />
+            </div>
+            <div>
+              <h1 className="font-display text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl">
+                SOUNDOMAN
+              </h1>
+              <p className="mt-1.5 font-mono text-[10px] font-black uppercase tracking-[0.18em] sm:text-xs">
+                NEO-BRUTAL AUDIO COMPANION // LOCAL-FIRST
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="font-display text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl">
-              SOUNDOMAN
-            </h1>
-            <p className="mt-1.5 font-mono text-[10px] font-black uppercase tracking-[0.18em] sm:text-xs">
-              NEO-BRUTAL AUDIO COMPANION // LOCAL-FIRST
-            </p>
-          </div>
+          <ThemeToggle />
         </div>
       </header>
 
       <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
         <div className="flex flex-col gap-3">
-          <span className="w-fit border-2 border-black bg-[#FFDE00] px-2.5 py-1 font-mono text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_#000]">
+          <span className="w-fit border-2 border-black bg-[#FFDE00] px-2.5 py-1 font-mono text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)]">
             PICK YOUR MODE
           </span>
           <h2 className="font-display text-3xl font-black uppercase leading-[0.95] tracking-tight sm:text-5xl">
@@ -60,7 +64,7 @@ export function MainMenu() {
             <br />
             TOGETHER.
           </h2>
-          <p className="max-w-xl font-mono text-xs font-bold uppercase leading-relaxed text-black/70">
+          <p className="max-w-xl font-mono text-xs font-bold uppercase leading-relaxed text-[var(--fg)] opacity-70">
             TEN INSTANT HOTKEY PADS, LOCAL AUDIO STORAGE, AND SHAREABLE LINKS — OR
             TUNE INTO A LIVE LISTENING PARTY WITH FRIENDS.
           </p>
@@ -69,14 +73,14 @@ export function MainMenu() {
         <div className="grid gap-6 md:grid-cols-2">
           <Link
             href="/soundboard"
-            className={`group flex flex-col justify-between border-4 border-black bg-[#C3F53C] p-5 shadow-[8px_8px_0px_0px_#000] hover:bg-[#FFDE00] sm:p-6 ${PRESS_STATE}`}
+            className={`group flex flex-col justify-between border-4 border-black bg-[#C3F53C] p-5 shadow-[8px_8px_0px_0px_var(--shadow)] hover:bg-[#FFDE00] sm:p-6 ${PRESS_STATE}`}
           >
             <div>
               <div className="flex items-start justify-between gap-3">
-                <span className="flex h-14 w-14 items-center justify-center border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000]">
+                <span className="flex h-14 w-14 items-center justify-center border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
                   <Volume2 className="h-7 w-7 stroke-[3]" aria-hidden="true" />
                 </span>
-                <span className="border-2 border-black bg-black px-2 py-1 font-mono text-[10px] font-black uppercase text-[#C3F53C]">
+                <span className="border-2 border-[var(--border)] bg-black px-2 py-1 font-mono text-[10px] font-black uppercase text-[#C3F53C]">
                   01
                 </span>
               </div>
@@ -88,7 +92,7 @@ export function MainMenu() {
                 PLAYLIST, AND SHARE YOUR CONFIG.
               </p>
             </div>
-            <div className="mt-6 flex min-h-[48px] items-center justify-between border-4 border-black bg-white px-4 font-display text-xs font-black uppercase shadow-[4px_4px_0px_0px_#000]">
+            <div className="mt-6 flex min-h-[48px] items-center justify-between border-4 border-[var(--border)] bg-[var(--surface)] px-4 font-display text-xs font-black uppercase shadow-[4px_4px_0px_0px_var(--shadow)]">
               OPEN SOUNDBOARD
               <ArrowRight
                 className="h-5 w-5 stroke-[3] transition-transform group-hover:translate-x-1"
@@ -97,16 +101,16 @@ export function MainMenu() {
             </div>
           </Link>
 
-          <div className="flex flex-col justify-between border-4 border-black bg-[#00E5FF] p-5 shadow-[8px_8px_0px_0px_#000] sm:p-6">
+          <div className="flex flex-col justify-between border-4 border-black bg-[#00E5FF] p-5 shadow-[8px_8px_0px_0px_var(--shadow)] sm:p-6">
             <div>
               <div className="flex items-start justify-between gap-3">
-                <span className="flex h-14 w-14 items-center justify-center border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000]">
+                <span className="flex h-14 w-14 items-center justify-center border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
                   <Headphones
                     className="h-7 w-7 stroke-[3]"
                     aria-hidden="true"
                   />
                 </span>
-                <span className="border-2 border-black bg-black px-2 py-1 font-mono text-[10px] font-black uppercase text-[#00E5FF]">
+                <span className="border-2 border-[var(--border)] bg-black px-2 py-1 font-mono text-[10px] font-black uppercase text-[#00E5FF]">
                   02
                 </span>
               </div>
@@ -133,11 +137,11 @@ export function MainMenu() {
                   }}
                   placeholder="6-LETTER CODE / URL"
                   aria-label="Party code or invite link"
-                  className="min-h-[48px] min-w-0 flex-1 border-4 border-black bg-white px-3 font-mono text-xs font-black uppercase outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
+                  className="min-h-[48px] min-w-0 flex-1 border-4 border-black bg-[var(--surface)] px-3 font-mono text-xs font-black uppercase outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
                 />
                 <button
                   type="submit"
-                  className={`flex min-h-[48px] items-center gap-1.5 border-4 border-black bg-[#FF5D8F] px-3.5 font-display text-xs font-black uppercase shadow-[4px_4px_0px_0px_#000] hover:bg-[#ff427f] sm:px-4 ${PRESS_STATE}`}
+                  className={`flex min-h-[48px] items-center gap-1.5 border-4 border-black bg-[#FF5D8F] px-3.5 font-display text-xs font-black uppercase shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#ff427f] sm:px-4 ${PRESS_STATE}`}
                 >
                   JOIN
                   <ArrowRight className="h-4 w-4 stroke-[3]" aria-hidden="true" />
@@ -152,7 +156,7 @@ export function MainMenu() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t-4 border-black pt-4 pb-6 font-mono text-[10px] font-black uppercase tracking-wider">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t-4 border-[var(--border)] pt-4 pb-6 font-mono text-[10px] font-black uppercase tracking-wider">
           <span className="flex items-center gap-1.5">
             <Radio className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
             HOST A PARTY FROM INSIDE THE SOUNDBOARD

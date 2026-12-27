@@ -32,7 +32,7 @@ export function ConfigImportModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="config-import-title"
-        className="max-h-[90vh] w-full max-w-xl overflow-y-auto border-4 border-black bg-[#F4F3EE] shadow-[8px_8px_0px_0px_#C3F53C]"
+        className="max-h-[90vh] w-full max-w-xl overflow-y-auto border-4 border-[var(--border)] bg-[var(--bg)] shadow-[8px_8px_0px_0px_#C3F53C]"
       >
         <div className="flex items-center justify-between gap-3 border-b-4 border-black bg-[#C3F53C] px-4 py-3">
           <div className="flex items-center gap-2">
@@ -48,7 +48,7 @@ export function ConfigImportModal({
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss shared config"
-            className={`flex h-10 w-10 items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0px_0px_#000] ${PRESS_STATE}`}
+            className={`flex h-10 w-10 items-center justify-center border-2 border-[var(--border)] bg-[var(--surface)] shadow-[2px_2px_0px_0px_var(--shadow)] ${PRESS_STATE}`}
           >
             <X className="h-4 w-4 stroke-[3]" aria-hidden="true" />
           </button>
@@ -60,8 +60,8 @@ export function ConfigImportModal({
             APPLY IT — YOUR UPLOADED AUDIO FILES STAY ON THIS DEVICE.
           </p>
 
-          <div className="border-2 border-black bg-white p-3">
-            <p className="mb-1 font-mono text-[10px] font-black uppercase text-black/60">
+          <div className="border-2 border-[var(--border)] bg-[var(--surface)] p-3">
+            <p className="mb-1 font-mono text-[10px] font-black uppercase text-[var(--fg)] opacity-60">
               PLAYLIST
             </p>
             <p className="truncate font-mono text-xs font-black uppercase">
@@ -69,8 +69,8 @@ export function ConfigImportModal({
             </p>
           </div>
 
-          <div className="border-2 border-black bg-white p-3">
-            <p className="mb-2 font-mono text-[10px] font-black uppercase text-black/60">
+          <div className="border-2 border-[var(--border)] bg-[var(--surface)] p-3">
+            <p className="mb-2 font-mono text-[10px] font-black uppercase text-[var(--fg)] opacity-60">
               PADS ({externalCount} EXTERNAL AUDIO LINK
               {externalCount === 1 ? "" : "S"})
             </p>
@@ -78,7 +78,7 @@ export function ConfigImportModal({
               {config.pads.map((pad) => (
                 <div
                   key={pad.id}
-                  className="border-2 border-black bg-[#F4F3EE] p-1.5"
+                  className="border-2 border-[var(--border)] bg-[var(--bg)] p-1.5"
                 >
                   <div className="flex items-center justify-between font-mono text-[10px] font-black uppercase">
                     <span>[{pad.hotkey.toUpperCase()}]</span>
@@ -89,12 +89,12 @@ export function ConfigImportModal({
                   </p>
                   <div className="mt-0.5 flex flex-wrap gap-1">
                     {pad.ambient && (
-                      <span className="font-mono text-[9px] font-black uppercase text-black/70">
+                      <span className="font-mono text-[9px] font-black uppercase text-[var(--fg)] opacity-70">
                         AMB
                       </span>
                     )}
                     {pad.audioUrl && (
-                      <span className="font-mono text-[9px] font-black uppercase text-black/60">
+                      <span className="font-mono text-[9px] font-black uppercase text-[var(--fg)] opacity-60">
                         URL AUDIO
                       </span>
                     )}
@@ -108,7 +108,7 @@ export function ConfigImportModal({
             <button
               type="button"
               onClick={() => onApply("merge")}
-              className={`flex min-h-[56px] items-center justify-center gap-2 border-4 border-black bg-[#C3F53C] px-3 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_#000] hover:bg-[#FFDE00] ${PRESS_STATE}`}
+              className={`flex min-h-[56px] items-center justify-center gap-2 border-4 border-black bg-[#C3F53C] px-3 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#FFDE00] ${PRESS_STATE}`}
             >
               <Layers className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
               MERGE (KEEP LOCAL AUDIO)
@@ -117,14 +117,14 @@ export function ConfigImportModal({
             <button
               type="button"
               onClick={() => onApply("fresh")}
-              className={`flex min-h-[56px] items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-3 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_#000] hover:bg-[#FF5D8F] ${PRESS_STATE}`}
+              className={`flex min-h-[56px] items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-3 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#FF5D8F] ${PRESS_STATE}`}
             >
               <Sparkles className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
               LOAD FRESH PRESET
             </button>
           </div>
 
-          <p className="font-mono text-[10px] font-bold uppercase text-black/70">
+          <p className="font-mono text-[10px] font-bold uppercase text-[var(--fg)] opacity-70">
             MERGE KEEPS YOUR EXISTING INDEXEDDB CLIPS. FRESH CLEARS LOCAL CLIPS
             AND PROMPTS YOU TO UPLOAD AUDIO ON EMPTY PADS.
           </p>

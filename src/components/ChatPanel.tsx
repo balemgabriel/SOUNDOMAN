@@ -36,7 +36,7 @@ export function ChatPanel({
   }
 
   return (
-    <div className="flex flex-col border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000]">
+    <div className="flex flex-col border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
       <div className="flex items-center gap-2 border-b-4 border-black bg-[#FFDE00] px-3 py-1.5">
         <MessageSquare className="h-4 w-4 stroke-[3]" aria-hidden="true" />
         <span className="font-display text-xs font-black uppercase tracking-tight">
@@ -49,7 +49,7 @@ export function ChatPanel({
         aria-live="polite"
       >
         {messages.length === 0 && (
-          <p className="font-mono text-[10px] font-bold uppercase text-black/50">
+          <p className="font-mono text-[10px] font-bold uppercase text-[var(--fg)] opacity-50">
             NO MESSAGES YET — SAY HELLO!
           </p>
         )}
@@ -57,14 +57,14 @@ export function ChatPanel({
           message.isSystem ? (
             <p
               key={message.id}
-              className="text-center font-mono text-[10px] font-black uppercase text-black/60"
+              className="text-center font-mono text-[10px] font-black uppercase text-[var(--fg)] opacity-60"
             >
               — {message.text} —
             </p>
           ) : (
             <div
               key={message.id}
-              className="border-2 border-black bg-[#F4F3EE] px-2.5 py-1.5"
+              className="border-2 border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5"
               style={{ borderLeftWidth: "8px", borderLeftColor: message.senderColor }}
             >
               <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-black uppercase">
@@ -72,7 +72,7 @@ export function ChatPanel({
                   {message.senderName}
                   {message.senderId === selfId ? " (YOU)" : ""}
                 </span>
-                <span className="text-black/50">
+                <span className="text-[var(--fg)] opacity-50">
                   {new Date(message.timestamp).toLocaleTimeString([], {
                     hour: "2-digit",
                     minute: "2-digit",
@@ -90,7 +90,7 @@ export function ChatPanel({
 
       <form
         onSubmit={handleSubmit}
-        className="flex gap-2 border-t-4 border-black bg-[#F4F3EE] p-2.5"
+        className="flex gap-2 border-t-4 border-[var(--border)] bg-[var(--bg)] p-2.5"
       >
         <input
           type="text"
@@ -100,12 +100,12 @@ export function ChatPanel({
           maxLength={300}
           disabled={disabled}
           aria-label="Chat message"
-          className="min-h-[44px] min-w-0 flex-1 border-2 border-black bg-white px-2.5 font-mono text-xs font-bold uppercase outline-none placeholder:text-black/40 focus:bg-[#FFDE00] disabled:opacity-50"
+          className="min-h-[44px] min-w-0 flex-1 border-2 border-black bg-[var(--surface)] px-2.5 font-mono text-xs font-bold uppercase outline-none placeholder:text-black/40 focus:bg-[#FFDE00] disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={disabled || !draft.trim()}
-          className={`flex min-h-[44px] items-center justify-center gap-1.5 border-2 border-black bg-[#C3F53C] px-3 font-display text-xs font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-[#00E5FF] disabled:opacity-50 ${PRESS_STATE}`}
+          className={`flex min-h-[44px] items-center justify-center gap-1.5 border-2 border-black bg-[#C3F53C] px-3 font-display text-xs font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)] hover:bg-[#00E5FF] disabled:opacity-50 ${PRESS_STATE}`}
         >
           <Send className="h-4 w-4 stroke-[3]" aria-hidden="true" />
           SEND

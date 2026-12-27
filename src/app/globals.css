@@ -13,10 +13,34 @@
     monospace;
 }
 
+:root {
+  --bg: #F4F3EE;
+  --fg: #000000;
+  --surface: #FFFFFF;
+  --surface-muted: #F4F3EE;
+  --border: #000000;
+  --shadow: #000000;
+  --shadow-soft: rgba(0, 0, 0, 0.15);
+  --dot: rgba(0, 0, 0, 0.14);
+  --range-track: #F4F3EE;
+}
+
+.dark {
+  --bg: #121212;
+  --fg: #F4F3EE;
+  --surface: #1E1E1E;
+  --surface-muted: #2A2A2A;
+  --border: #F4F3EE;
+  --shadow: #F4F3EE;
+  --shadow-soft: rgba(244, 243, 238, 0.15);
+  --dot: rgba(244, 243, 238, 0.12);
+  --range-track: #2A2A2A;
+}
+
 @layer base {
   html {
-    background-color: #F4F3EE;
-    color: #000000;
+    background-color: var(--bg);
+    color: var(--fg);
   }
 
   body {
@@ -36,7 +60,7 @@
 }
 
 .dot-grid {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
@@ -75,14 +99,14 @@
   appearance: none;
   width: 100%;
   height: 18px;
-  border: 2px solid #000000;
+  border: 2px solid var(--border);
   border-radius: 0;
   background: linear-gradient(
     to right,
     var(--pad-accent, #C3F53C) 0 var(--vol, 100%),
-    #F4F3EE var(--vol, 100%) 100%
+    var(--range-track) var(--vol, 100%) 100%
   );
-  box-shadow: 2px 2px 0 0 #000000;
+  box-shadow: 2px 2px 0 0 var(--shadow);
   outline: none;
   cursor: pointer;
 }
@@ -92,22 +116,22 @@
   appearance: none;
   width: 22px;
   height: 22px;
-  border: 2px solid #000000;
+  border: 2px solid var(--border);
   border-radius: 0;
-  background: #000000;
+  background: var(--fg);
   box-shadow: 2px 2px 0 0 var(--pad-accent, #C3F53C);
 }
 
 .neo-range::-moz-range-thumb {
   width: 22px;
   height: 22px;
-  border: 2px solid #000000;
+  border: 2px solid var(--border);
   border-radius: 0;
-  background: #000000;
+  background: var(--fg);
   box-shadow: 2px 2px 0 0 var(--pad-accent, #C3F53C);
 }
 
 .neo-range:focus-visible {
-  outline: 2px dashed #000000;
+  outline: 2px dashed var(--border);
   outline-offset: 3px;
 }

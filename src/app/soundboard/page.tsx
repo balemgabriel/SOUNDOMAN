@@ -78,7 +78,7 @@ export default function SoundboardPage() {
   };
 
   return (
-    <div className="dot-grid min-h-screen bg-[#F4F3EE]">
+    <div className="dot-grid min-h-screen bg-[var(--bg)]">
       <TopBar
         onExportLink={() => void board.exportLink()}
         onStopAll={board.stopAll}
@@ -123,7 +123,7 @@ export default function SoundboardPage() {
           onUrlChange={board.setPlaylistUrl}
         />
 
-        <footer className="flex flex-wrap items-center justify-between gap-2 border-t-4 border-black pt-4 pb-8 font-mono text-[10px] font-black uppercase tracking-wider">
+        <footer className="flex flex-wrap items-center justify-between gap-2 border-t-4 border-[var(--border)] pt-4 pb-8 font-mono text-[10px] font-black uppercase tracking-wider">
           <span>SOUNDOMAN // BUILT FOR LOUD ROOMS</span>
           <span>LOCAL-FIRST • NO ACCOUNT • NO SERVER</span>
         </footer>

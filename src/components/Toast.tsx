@@ -35,7 +35,7 @@ export function ToastStack({ toasts }: ToastStackProps) {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`animate-toast-in flex items-center gap-2.5 border-4 border-black px-3.5 py-3 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_#000] ${TONE_STYLES[toast.tone]}`}
+          className={`animate-toast-in flex items-center gap-2.5 border-4 border-[var(--border)] px-3.5 py-3 font-display text-xs font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] ${TONE_STYLES[toast.tone]}`}
         >
           <ToneIcon tone={toast.tone} />
           <span className="break-words">{toast.text}</span>

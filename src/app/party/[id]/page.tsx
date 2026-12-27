@@ -21,6 +21,7 @@ import { ChatPanel } from "@/components/ChatPanel";
 import { IdentityEditor } from "@/components/IdentityEditor";
 import { ParticipantList } from "@/components/ParticipantList";
 import { ToastStack } from "@/components/Toast";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useListeningParty } from "@/hooks/useListeningParty";
 import { usePartyIdentity } from "@/hooks/usePartyIdentity";
 import { PRESS_STATE } from "@/lib/constants";
@@ -92,13 +93,13 @@ export default function ListeningPartyPage() {
           : "COULD NOT CONNECT";
 
   return (
-    <div className="dot-grid min-h-screen bg-[#F4F3EE]">
+    <div className="dot-grid min-h-screen bg-[var(--bg)]">
       <header className="sticky top-0 z-30 border-b-4 border-black bg-[#00E5FF]">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
           <Link
             href="/"
             aria-label="Back to main menu"
-            className={`flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000] hover:bg-[#C3F53C] ${PRESS_STATE}`}
+            className={`flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#C3F53C] ${PRESS_STATE}`}
           >
             <ArrowLeft className="h-6 w-6 stroke-[3]" aria-hidden="true" />
           </Link>
@@ -110,32 +111,35 @@ export default function ListeningPartyPage() {
               CODE: {partyId}
             </p>
           </div>
-          <div
-            className={`ml-auto flex min-h-[40px] items-center gap-2 border-2 border-black px-2.5 font-mono text-[11px] font-black uppercase ${
-              party.status === "connected"
-                ? "bg-[#C3F53C]"
-                : party.status === "connecting"
-                  ? "bg-[#FFDE00]"
-                  : "bg-[#FF5D8F]"
-            }`}
-            aria-live="polite"
-          >
-            <Radio className="h-4 w-4 stroke-[3]" aria-hidden="true" />
-            {statusLabel}
+          <div className="ml-auto flex flex-wrap items-center gap-2.5">
+            <ThemeToggle />
+            <div
+              className={`flex min-h-[40px] items-center gap-2 border-2 border-[var(--border)] px-2.5 font-mono text-[11px] font-black uppercase ${
+                party.status === "connected"
+                  ? "bg-[#C3F53C]"
+                  : party.status === "connecting"
+                    ? "bg-[#FFDE00]"
+                    : "bg-[#FF5D8F]"
+              }`}
+              aria-live="polite"
+            >
+              <Radio className="h-4 w-4 stroke-[3]" aria-hidden="true" />
+              {statusLabel}
+            </div>
           </div>
         </div>
       </header>
 
       <main className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
         {party.audioStatus === "blocked" && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-4 border-black bg-[#FFDE00] p-4 shadow-[4px_4px_0px_0px_#000]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-4 border-black bg-[#FFDE00] p-4 shadow-[4px_4px_0px_0px_var(--shadow)]">
             <p className="font-display text-sm font-black uppercase">
               BROWSER BLOCKED AUTOPLAY — TAP TO HEAR THE PARTY
             </p>
             <button
               type="button"
               onClick={party.enableAudio}
-              className={`flex min-h-[44px] items-center gap-2 border-4 border-black bg-[#C3F53C] px-4 font-display text-xs font-black uppercase shadow-[3px_3px_0px_0px_#000] ${PRESS_STATE}`}
+              className={`flex min-h-[44px] items-center gap-2 border-4 border-black bg-[#C3F53C] px-4 font-display text-xs font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)] ${PRESS_STATE}`}
             >
               <Headphones className="h-4 w-4 stroke-[3]" aria-hidden="true" />
               ENABLE AUDIO
@@ -145,7 +149,7 @@ export default function ListeningPartyPage() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col gap-6">
-            <section className="border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000]">
+            <section className="border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
               <div className="flex items-center gap-2 border-b-4 border-black bg-[#C3F53C] px-3 py-1.5">
                 <Volume2 className="h-4 w-4 stroke-[3]" aria-hidden="true" />
                 <span className="font-display text-xs font-black uppercase tracking-tight">
@@ -181,7 +185,7 @@ export default function ListeningPartyPage() {
                 <button
                   type="button"
                   onClick={handleToggleMute}
-                  className={`flex min-h-[48px] w-full items-center justify-center gap-2 border-4 border-black px-4 font-display text-xs font-black uppercase shadow-[4px_4px_0px_0px_#000] ${PRESS_STATE} ${
+                  className={`flex min-h-[48px] w-full items-center justify-center gap-2 border-4 border-[var(--border)] px-4 font-display text-xs font-black uppercase shadow-[4px_4px_0px_0px_var(--shadow)] ${PRESS_STATE} ${
                     muted
                       ? "bg-[#FF5D8F] hover:bg-[#ff427f]"
                       : "bg-[#00E5FF] hover:bg-[#C3F53C]"
@@ -218,7 +222,7 @@ export default function ListeningPartyPage() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t-4 border-black pt-4 pb-6 font-mono text-[10px] font-black uppercase tracking-wider">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t-4 border-[var(--border)] pt-4 pb-6 font-mono text-[10px] font-black uppercase tracking-wider">
           <span>INVITE FRIENDS: {inviteUrl}</span>
           <Link href="/" className="underline decoration-2 underline-offset-4">
             BACK TO MENU

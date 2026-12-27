@@ -47,7 +47,7 @@ export function SoundboardGrid({
             TEN INSTANT PADS
           </h2>
         </div>
-        <div className="flex items-center gap-2 border-2 border-black bg-[#FFDE00] px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_#000]">
+        <div className="flex items-center gap-2 border-2 border-black bg-[#FFDE00] px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)]">
           <Keyboard className="h-4 w-4 stroke-[3]" aria-hidden="true" />
           HOTKEYS 1-0
         </div>
@@ -73,7 +73,7 @@ export function SoundboardGrid({
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-2 border-black bg-[#00E5FF] px-3 py-2 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_#000]">
+      <div className="flex flex-wrap items-center gap-2 border-2 border-black bg-[#00E5FF] px-3 py-2 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)]">
         <Zap className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
         HIT A PAD OR ITS KEY • REBIND WITH THE KEY BADGE • AMB = LOOPING AMBIENT
         SOUND • AUDIO SAVED LOCALLY

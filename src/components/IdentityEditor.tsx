@@ -19,7 +19,7 @@ export function IdentityEditor({
   title = "YOUR IDENTITY",
 }: IdentityEditorProps) {
   return (
-    <div className="border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000]">
+    <div className="border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
       <div className="flex items-center gap-2 border-b-4 border-black bg-[#00E5FF] px-3 py-1.5">
         <UserRound className="h-4 w-4 stroke-[3]" aria-hidden="true" />
         <span className="font-display text-xs font-black uppercase tracking-tight">
@@ -38,7 +38,7 @@ export function IdentityEditor({
             maxLength={20}
             placeholder="GUEST"
             aria-label="Display name"
-            className="min-h-[44px] w-full border-2 border-black bg-[#F4F3EE] px-2.5 font-display text-xs font-black uppercase outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
+            className="min-h-[44px] w-full border-2 border-black bg-[var(--bg)] px-2.5 font-display text-xs font-black uppercase outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
           />
         </label>
 
@@ -56,13 +56,13 @@ export function IdentityEditor({
                   onClick={() => onChange({ color })}
                   aria-label={`Choose color ${color}`}
                   aria-pressed={selected}
-                  className={`flex h-9 w-9 items-center justify-center border-2 border-black shadow-[2px_2px_0px_0px_#000] ${PRESS_STATE} ${
+                  className={`flex h-9 w-9 items-center justify-center border-2 border-[var(--border)] shadow-[2px_2px_0px_0px_var(--shadow)] ${PRESS_STATE} ${
                     selected ? "outline-2 outline-offset-2 outline-black" : ""
                   }`}
                   style={{ backgroundColor: color }}
                 >
                   {selected && (
-                    <Check className="h-4 w-4 stroke-[3] text-black" aria-hidden="true" />
+                    <Check className="h-4 w-4 stroke-[3] text-[var(--fg)]" aria-hidden="true" />
                   )}
                 </button>
               );

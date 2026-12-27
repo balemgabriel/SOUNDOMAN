@@ -71,7 +71,7 @@ export function PlaylistDock({
             PLAYLIST PLAYER
           </h2>
         </div>
-        <div className="flex items-center gap-2 border-2 border-black bg-[#FF5D8F] px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_#000]">
+        <div className="flex items-center gap-2 border-2 border-black bg-[#FF5D8F] px-3 py-1.5 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)]">
           <Radio className="h-4 w-4 stroke-[3]" aria-hidden="true" />
           SPOTIFY + YOUTUBE
         </div>
@@ -89,12 +89,12 @@ export function PlaylistDock({
             placeholder="PASTE SPOTIFY OR YOUTUBE PLAYLIST URL..."
             aria-label="Spotify or YouTube playlist URL"
             spellCheck={false}
-            className="min-h-[52px] w-full flex-1 border-4 border-black bg-white px-3 font-mono text-xs font-bold uppercase shadow-[4px_4px_0px_0px_#000] outline-none placeholder:text-black/40 focus:bg-[#FFDE00] sm:text-sm"
+            className="min-h-[52px] w-full flex-1 border-4 border-black bg-[var(--surface)] px-3 font-mono text-xs font-bold uppercase shadow-[4px_4px_0px_0px_var(--shadow)] outline-none placeholder:text-black/40 focus:bg-[#FFDE00] sm:text-sm"
           />
           <div className="flex gap-3">
             <button
               type="submit"
-              className={`flex min-h-[52px] flex-1 items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-5 font-display text-sm font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_#000] hover:bg-[#C3F53C] sm:flex-none ${PRESS_STATE}`}
+              className={`flex min-h-[52px] flex-1 items-center justify-center gap-2 border-4 border-black bg-[#00E5FF] px-5 font-display text-sm font-black uppercase tracking-tight shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#C3F53C] sm:flex-none ${PRESS_STATE}`}
             >
               LOAD PLAYLIST
             </button>
@@ -104,7 +104,7 @@ export function PlaylistDock({
                 onClick={handleClear}
                 aria-label="Clear playlist"
                 title="Clear playlist"
-                className={`flex min-h-[52px] w-[52px] items-center justify-center border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000] hover:bg-[#FF5D8F] ${PRESS_STATE}`}
+                className={`flex min-h-[52px] w-[52px] items-center justify-center border-4 border-black bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)] hover:bg-[#FF5D8F] ${PRESS_STATE}`}
               >
                 <X className="h-5 w-5 stroke-[3]" aria-hidden="true" />
               </button>
@@ -115,7 +115,7 @@ export function PlaylistDock({
         {error && (
           <div
             role="alert"
-            className="flex items-center gap-2 border-2 border-black bg-[#FF5D8F] px-3 py-2 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_#000]"
+            className="flex items-center gap-2 border-2 border-black bg-[#FF5D8F] px-3 py-2 font-mono text-[11px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)]"
           >
             <AlertTriangle className="h-4 w-4 shrink-0 stroke-[3]" aria-hidden="true" />
             {error}
@@ -124,10 +124,10 @@ export function PlaylistDock({
       </form>
 
       {parsedPlaylist ? (
-        <div className="border-4 border-black bg-black shadow-[6px_6px_0px_0px_#000]">
+        <div className="border-4 border-[var(--border)] bg-black shadow-[6px_6px_0px_0px_var(--shadow)]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-black bg-[#C3F53C] px-3 py-2">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="shrink-0 border-2 border-black bg-black px-2 py-0.5 font-mono text-[11px] font-black uppercase text-[#C3F53C]">
+              <span className="shrink-0 border-2 border-[var(--border)] bg-black px-2 py-0.5 font-mono text-[11px] font-black uppercase text-[#C3F53C]">
                 {platformLabel(parsedPlaylist.platform)}
               </span>
               <span className="truncate font-mono text-[11px] font-bold uppercase">
@@ -138,7 +138,7 @@ export function PlaylistDock({
               href={parsedPlaylist.originalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[32px] items-center gap-1 border-2 border-black bg-white px-2 font-mono text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_#000] hover:bg-[#00E5FF]"
+              className="flex min-h-[32px] items-center gap-1 border-2 border-black bg-[var(--surface)] px-2 font-mono text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_var(--shadow)] hover:bg-[#00E5FF]"
             >
               OPEN ORIGINAL
               <ExternalLink className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
@@ -161,8 +161,8 @@ export function PlaylistDock({
           />
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center gap-3 border-4 border-black bg-[#FFDE00] px-4 py-10 text-center shadow-[6px_6px_0px_0px_#000]">
-          <div className="flex h-14 w-14 items-center justify-center border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000]">
+        <div className="flex flex-col items-center justify-center gap-3 border-4 border-black bg-[#FFDE00] px-4 py-10 text-center shadow-[6px_6px_0px_0px_var(--shadow)]">
+          <div className="flex h-14 w-14 items-center justify-center border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
             <Music2 className="h-7 w-7 stroke-[3]" aria-hidden="true" />
           </div>
           <p className="font-display text-xl font-black uppercase tracking-tight">

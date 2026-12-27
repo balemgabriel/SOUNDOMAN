@@ -46,9 +46,9 @@ export function SoundPad({
   const hasAnySource = meta.hasAudio || Boolean(pad.audioUrl);
 
   return (
-    <article className="flex flex-col border-4 border-black bg-white shadow-[4px_4px_0px_0px_#000]">
+    <article className="flex flex-col border-4 border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0px_0px_var(--shadow)]">
       <div
-        className="flex items-center justify-between gap-1.5 border-b-4 border-black px-2 py-1"
+        className="flex items-center justify-between gap-1.5 border-b-4 border-[var(--border)] px-2 py-1"
         style={{ backgroundColor: accent }}
       >
         <div className="flex min-w-0 items-center gap-1.5">
@@ -56,7 +56,7 @@ export function SoundPad({
             PAD {padNumber}
           </span>
           {pad.ambient && (
-            <span className="border border-black bg-black px-1 py-0.5 font-mono text-[9px] font-black uppercase leading-none text-[#C3F53C]">
+            <span className="border border-[var(--border)] bg-black px-1 py-0.5 font-mono text-[9px] font-black uppercase leading-none text-[#C3F53C]">
               AMB
             </span>
           )}
@@ -68,7 +68,7 @@ export function SoundPad({
             aria-label={collapsed ? `Expand pad ${padNumber}` : `Collapse pad ${padNumber}`}
             aria-expanded={!collapsed}
             title={collapsed ? "Expand card" : "Collapse card"}
-            className={`flex min-h-[32px] w-[32px] items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0px_0px_#000] hover:bg-[#F4F3EE] ${PRESS_STATE}`}
+            className={`flex min-h-[32px] w-[32px] items-center justify-center border-2 border-[var(--border)] bg-[var(--surface)] shadow-[2px_2px_0px_0px_var(--shadow)] hover:bg-[var(--bg)] ${PRESS_STATE}`}
           >
             {collapsed ? (
               <ChevronDown className="h-4 w-4 stroke-[3]" aria-hidden="true" />
@@ -81,10 +81,10 @@ export function SoundPad({
             onClick={onRebind}
             aria-label={`Rebind hotkey for pad ${padNumber}`}
             title="Click and press a key to rebind"
-            className={`flex min-h-[32px] min-w-[42px] items-center justify-center gap-1 border-2 border-black px-1.5 font-mono text-[11px] font-black uppercase shadow-[2px_2px_0px_0px_#000] ${PRESS_STATE} ${
+            className={`flex min-h-[32px] min-w-[42px] items-center justify-center gap-1 border-2 border-[var(--border)] px-1.5 font-mono text-[11px] font-black uppercase shadow-[2px_2px_0px_0px_var(--shadow)] ${PRESS_STATE} ${
               isRebinding
                 ? "animate-blink-hard bg-black text-[#C3F53C]"
-                : "bg-white text-black hover:bg-[#F4F3EE]"
+                : "bg-[var(--surface)] text-[var(--fg)] hover:bg-[var(--bg)]"
             }`}
           >
             <Keyboard className="h-3 w-3 stroke-[3]" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function SoundPad({
             backgroundColor: accent,
           } as PadStyle
         }
-        className={`relative flex min-h-[92px] w-full flex-col items-center justify-center gap-1 overflow-hidden border-b-4 border-black px-2 py-2.5 text-center text-black sm:min-h-[104px] ${
+        className={`relative flex min-h-[92px] w-full flex-col items-center justify-center gap-1 overflow-hidden border-b-4 border-[var(--border)] px-2 py-2.5 text-center text-[var(--fg)] sm:min-h-[104px] ${
           isPlaying ? "brightness-[0.92]" : "transition-transform"
         }`}
       >
@@ -116,14 +116,14 @@ export function SoundPad({
 
         {isPlaying && (
           <span
-            className="pointer-events-none absolute left-2 top-2 z-10 border border-black bg-black px-1.5 py-0.5 font-mono text-[8px] font-black uppercase text-[#C3F53C]"
+            className="pointer-events-none absolute left-2 top-2 z-10 border border-[var(--border)] bg-black px-1.5 py-0.5 font-mono text-[8px] font-black uppercase text-[#C3F53C]"
             aria-hidden="true"
           >
             {pad.ambient ? "LOOP" : "LIVE"}
           </span>
         )}
 
-        <span className="relative z-10 flex h-8 w-8 items-center justify-center border-2 border-black bg-white shadow-[2px_2px_0px_0px_#000]">
+        <span className="relative z-10 flex h-8 w-8 items-center justify-center border-2 border-[var(--border)] bg-[var(--surface)] shadow-[2px_2px_0px_0px_var(--shadow)]">
           {hasAnySource ? (
             <Play className="h-4 w-4 fill-black stroke-[2]" aria-hidden="true" />
           ) : (
@@ -157,11 +157,11 @@ export function SoundPad({
             placeholder={`PAD ${padNumber}`}
             maxLength={32}
             aria-label={`Label for pad ${padNumber}`}
-            className="min-h-[38px] w-full border-2 border-black bg-[#F4F3EE] px-2 font-display text-[11px] font-black uppercase tracking-tight outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
+            className="min-h-[38px] w-full border-2 border-black bg-[var(--bg)] px-2 font-display text-[11px] font-black uppercase tracking-tight outline-none placeholder:text-black/40 focus:bg-[#FFDE00]"
           />
 
           <p
-            className="truncate font-mono text-[9px] font-bold uppercase text-black/70"
+            className="truncate font-mono text-[9px] font-bold uppercase text-[var(--fg)] opacity-70"
             title={meta.name ?? pad.audioUrl ?? "No audio loaded"}
           >
             {meta.hasAudio
@@ -183,10 +183,10 @@ export function SoundPad({
                 aria-pressed={pad.ambient}
                 aria-label={`Toggle ambient loop for pad ${padNumber}`}
                 title={pad.ambient ? "Ambient loop ON" : "Set as ambient loop"}
-                className={`flex min-h-[30px] items-center gap-1 border-2 border-black px-1.5 font-mono text-[9px] font-black uppercase shadow-[2px_2px_0px_0px_#000] ${PRESS_STATE} ${
+                className={`flex min-h-[30px] items-center gap-1 border-2 border-[var(--border)] px-1.5 font-mono text-[9px] font-black uppercase shadow-[2px_2px_0px_0px_var(--shadow)] ${PRESS_STATE} ${
                   pad.ambient
                     ? "bg-black text-[#C3F53C]"
-                    : "bg-white text-black hover:bg-[#C3F53C]"
+                    : "bg-[var(--surface)] text-black hover:bg-[#C3F53C]"
                 }`}
               >
                 <Repeat className="h-3 w-3 stroke-[3]" aria-hidden="true" />
@@ -213,7 +213,7 @@ export function SoundPad({
 
           <div className="mt-auto grid grid-cols-2 gap-2 pt-0.5">
             <label
-              className={`flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-black bg-[#00E5FF] px-1.5 font-display text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-[#C3F53C] ${PRESS_STATE}`}
+              className={`flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-black bg-[#00E5FF] px-1.5 font-display text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)] hover:bg-[#C3F53C] ${PRESS_STATE}`}
             >
               <Upload className="h-3.5 w-3.5 shrink-0 stroke-[3]" aria-hidden="true" />
               LOAD
@@ -233,7 +233,7 @@ export function SoundPad({
             <button
               type="button"
               onClick={onClear}
-              className={`flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-black bg-white px-1.5 font-display text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_#000] hover:bg-[#FF5D8F] ${PRESS_STATE}`}
+              className={`flex min-h-[42px] items-center justify-center gap-1.5 border-2 border-black bg-[var(--surface)] px-1.5 font-display text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_var(--shadow)] hover:bg-[#FF5D8F] ${PRESS_STATE}`}
             >
               <Trash2 className="h-3.5 w-3.5 shrink-0 stroke-[3]" aria-hidden="true" />
               RESET
